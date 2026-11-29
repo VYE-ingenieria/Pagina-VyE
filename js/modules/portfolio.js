@@ -77,9 +77,6 @@
             renderLb();
         }
 
-        global.openLb = openLb;
-        global.closeLb = closeLb;
-
         function setupFeatured(data) {
             projects = data;
             if (!thumbsBox || !projects.nissan || !projects.nissan.shots) return;
@@ -109,7 +106,7 @@
                 }
             }
 
-            thumbsBox.innerHTML = '';
+            thumbsBox.textContent = '';
             nissanShots.forEach(function (s, i) {
                 const btn = document.createElement('button');
                 btn.type = 'button';
@@ -146,6 +143,12 @@
         document.querySelectorAll('[data-proj]').forEach(function (card) {
             card.addEventListener('click', function () {
                 openLb(card.getAttribute('data-proj'), 0);
+            });
+            card.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openLb(card.getAttribute('data-proj'), 0);
+                }
             });
         });
 

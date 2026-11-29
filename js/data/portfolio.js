@@ -1,14 +1,99 @@
 /* ================================================================
    VyE INGENIERÍA — DATOS DE PORTAFOLIO
-   Carga portfolio-data.json vía HTTP/HTTPS y mantiene respaldo local
-   para funcionamiento offline / protocolo file://.
+   Carga portfolio-data.json vía HTTP/HTTPS con validación de esquema
+   y mantiene respaldo local para funcionamiento offline / protocolo file://.
    ================================================================ */
 (function (global) {
     'use strict';
 
     const VyE = (global.VyE = global.VyE || {});
 
+    const SAFE_ASSET_RE = /^assets\/portfolio\/[a-zA-Z0-9_-]+\.(png|jpe?g|webp)$/;
+    const FORBIDDEN_KEYS = { __proto__: true, constructor: true, prototype: true };
+
     const PORTFOLIO_FALLBACK = {
+        automatizacion: {
+            title: 'Automatización Industrial, PLC y HMI',
+            cat: 'Mecatrónica IPN · Control y Tableros',
+            shots: [
+                {
+                    src: 'assets/portfolio/auto_0.jpg',
+                    t: 'Banda transportadora con clasificación neumática',
+                    d: 'Sistema físico con motorreductor eléctrico, unidad neumática FRL con manómetro, electroválvulas, sensores de detección 24 VCD y tolvas clasificadoras.'
+                },
+                {
+                    src: 'assets/portfolio/auto_2.jpg',
+                    t: 'Tablero con PLC Siemens S7-1200 y SIMATIC HMI',
+                    d: 'Estación de control programable equipada con PLC Siemens SIMATIC S7-1200, pantalla táctil SIMATIC HMI, entradas/salidas digitales a 24 VCD, temporizador y sensores.'
+                },
+                {
+                    src: 'assets/portfolio/auto_1.jpg',
+                    t: 'Diagnóstico previo: tablero sin canalización',
+                    d: 'Estado inicial antes de la intervención: cableado suelto sin canaletas, variador de frecuencia CHLIRI 1.5 kW, fuente 24V y teclado matricial provisional.'
+                },
+                {
+                    src: 'assets/portfolio/auto_3.jpg',
+                    t: 'Gabinete industrial armado con HMI Delta',
+                    d: 'Vista frontal del tablero eléctrico metálico cerrado con cerradura de seguridad y pantalla táctil HMI Delta empotrada en puerta.'
+                },
+                {
+                    src: 'assets/portfolio/auto_4.jpg',
+                    t: 'Montaje interno IP-66 de HMI Delta DOP-107BV',
+                    d: 'Vista interior de la puerta con grado de protección IP-66, empaque perimetral, fijación mecánica y conectividad 24V DC, COM, USB y LAN de la HMI.'
+                }
+            ]
+        },
+        diseno: {
+            title: 'Diseño Mecatrónico CAD & Motor BLDC',
+            cat: 'SolidWorks · Cálculo Magnético · Manufactura 3D',
+            shots: [
+                {
+                    src: 'assets/portfolio/diseno_0.jpg',
+                    t: 'Estator BLDC bobinado con alambre de cobre',
+                    d: 'Prototipo físico de estator de 12 ranuras fabricado en manufactura aditiva, con rodamiento 608 instalado y devanados de cobre esmaltado.'
+                },
+                {
+                    src: 'assets/portfolio/diseno_1.png',
+                    t: 'Ensamble 3D completo de motor Brushless',
+                    d: 'Modelado CAD tridimensional en SolidWorks del ensamble rotor-estator-flecha con ranuras de ventilación en carcasa exterior.'
+                },
+                {
+                    src: 'assets/portfolio/diseno_2.png',
+                    t: 'Plano técnico A1 — Rotor BLDC',
+                    d: 'Plano de fabricación acotado en milímetros (Ø95.00, Ø84.00, Ø82.00, Ø75.00, altura 35.00 mm) con geometría de alojamiento e isométrico 3D.'
+                },
+                {
+                    src: 'assets/portfolio/diseno_3.png',
+                    t: 'Plano técnico A1 — Estator de 12 ranuras',
+                    d: 'Plano acotado en milímetros (Ø77.00, Ø67.00, Ø35.00, Ø22.00, ranura 16.09 mm, espesor 24.00 mm) con vistas ortogonales y tolerancias.'
+                },
+                {
+                    src: 'assets/portfolio/diseno_4.jpg',
+                    t: 'Croquis paramétrico y matriz circular en SolidWorks',
+                    d: 'Construcción paramétrica del núcleo con matriz circular, restricciones geométricas y control dimensional de diámetros.'
+                },
+                {
+                    src: 'assets/portfolio/diseno_5.jpg',
+                    t: 'Detalle geométrico de ranuras y paso angular',
+                    d: 'Dimensionamiento fino del paso polar (24.88°), ancho de diente (5.00 mm) y profundidad de ranura (16.09 mm) para alojamiento de bobinas.'
+                },
+                {
+                    src: 'assets/portfolio/diseno_6.jpg',
+                    t: 'Cálculo de campo y flujo magnético',
+                    d: 'Análisis de densidad de flujo magnético (B = μ₀ · N · I / L) aplicado directamente sobre la sección transversal del estator.'
+                },
+                {
+                    src: 'assets/portfolio/diseno_7.jpg',
+                    t: 'Manufactura aditiva en impresora 3D Bambu Lab',
+                    d: 'Impresión de prototipos funcionales de rotor y estator para validación física de tolerancias mecánicas y ensamble.'
+                },
+                {
+                    src: 'assets/portfolio/diseno_8.jpg',
+                    t: 'Prototipo físico de estator previo al bobinado',
+                    d: 'Núcleo impreso de 12 polos con rodamiento central ajustado y cavidades listas para el proceso de devanado en cobre.'
+                }
+            ]
+        },
         nissan: {
             title: 'ERP Nissan Universidad',
             cat: 'ERP · Concesionaria · En desarrollo',
@@ -155,6 +240,41 @@
         }
     };
 
+    function sanitizePortfolioData(raw) {
+        if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+            return PORTFOLIO_FALLBACK;
+        }
+        const clean = Object.create(null);
+        Object.keys(raw).forEach(function (key) {
+            if (FORBIDDEN_KEYS[key]) return;
+            const entry = raw[key];
+            if (!entry || typeof entry !== 'object' || !Array.isArray(entry.shots)) return;
+            const validShots = entry.shots
+                .filter(function (shot) {
+                    return (
+                        shot &&
+                        typeof shot === 'object' &&
+                        typeof shot.src === 'string' &&
+                        SAFE_ASSET_RE.test(shot.src)
+                    );
+                })
+                .map(function (shot) {
+                    return {
+                        src: shot.src,
+                        t: typeof shot.t === 'string' ? shot.t.slice(0, 140) : '',
+                        d: typeof shot.d === 'string' ? shot.d.slice(0, 400) : ''
+                    };
+                });
+            if (!validShots.length) return;
+            clean[key] = {
+                title: typeof entry.title === 'string' ? entry.title.slice(0, 120) : key,
+                cat: typeof entry.cat === 'string' ? entry.cat.slice(0, 120) : '',
+                shots: validShots
+            };
+        });
+        return Object.keys(clean).length ? clean : PORTFOLIO_FALLBACK;
+    }
+
     function loadPortfolioData() {
         const canFetch =
             global.fetch &&
@@ -166,11 +286,12 @@
         }
 
         return global
-            .fetch('portfolio-data.json', { cache: 'no-cache' })
+            .fetch('portfolio-data.json', { cache: 'no-cache', credentials: 'same-origin' })
             .then(function (res) {
                 if (!res.ok) throw new Error('HTTP ' + res.status);
                 return res.json();
             })
+            .then(sanitizePortfolioData)
             .catch(function () {
                 return PORTFOLIO_FALLBACK;
             });

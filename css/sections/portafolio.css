@@ -298,10 +298,40 @@
     margin-top: auto;
 }
 
+.portafolio-group-label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 0 0 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.portafolio-group-label::before {
+    content: "";
+    display: inline-block;
+    width: 18px;
+    height: 1px;
+    background: var(--gold);
+    flex-shrink: 0;
+}
+
+.portafolio-group-label--spaced {
+    margin-top: clamp(2.2rem, 3.8vw, 3rem);
+}
+
 .proj-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 1.35rem;
+}
+
+.proj-grid--2 {
+    grid-template-columns: repeat(2, 1fr);
 }
 
 .proj-card {
@@ -347,6 +377,10 @@
     object-fit: cover;
     object-position: top;
     transition: transform 0.35s var(--ease-out);
+}
+
+.proj-card__cover--center img {
+    object-position: center;
 }
 
 .proj-card:hover .proj-card__cover img {
