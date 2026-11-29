@@ -270,7 +270,7 @@
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: clamp(16px, 2.4vw, 28px);
-    max-width: 760px;
+    max-width: 820px;
     margin: 0 auto;
     width: 100%;
 }
@@ -279,7 +279,7 @@
     background: #141414;
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-card);
-    padding: clamp(16px, 2.2vh, 24px) clamp(16px, 2vw, 22px);
+    padding: clamp(14px, 1.9vh, 20px) clamp(16px, 2vw, 22px);
     text-align: center;
     display: flex;
     flex-direction: column;
@@ -292,33 +292,52 @@
     transform: translateY(-2px);
 }
 
-.carril__team-avatar {
-    width: clamp(68px, 9vh, 84px);
-    height: clamp(68px, 9vh, 84px);
+.carril__team-media {
+    width: 100%;
+    height: clamp(120px, 20vh, 168px);
     border-radius: var(--radius-md);
     border: 1px solid rgba(255, 255, 255, 0.12);
     overflow: hidden;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
     position: relative;
     background: #0A0A0A;
     flex-shrink: 0;
 }
 
-.carril__team-avatar-img {
+.carril__team-media-img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
 }
 
-.carril__team-avatar-img.team-avatar-victor {
-    object-position: center 20%;
-    transform: none;
+.carril__team-media-img.team-media-victor {
+    object-position: center 42%;
 }
 
-.carril__team-avatar-img.team-avatar-edgar {
-    object-position: 75% 20%;
-    transform: scale(1.35);
+.carril__team-media--placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: #0D0D0D;
+}
+
+.carril__team-monogram {
+    font-family: var(--font-heading);
+    font-size: clamp(1.9rem, 3vh, 2.4rem);
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+}
+
+.carril__team-monogram-tag {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    color: var(--gray-500);
+    text-transform: uppercase;
 }
 
 .carril__team-name {
@@ -524,7 +543,7 @@
     .carril__team-grid {
         grid-template-columns: 1fr;
         gap: 14px;
-        max-width: 320px;
+        max-width: 440px;
     }
 }
 
