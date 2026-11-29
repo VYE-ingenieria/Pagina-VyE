@@ -27,6 +27,13 @@
         "src": "assets/portfolio/auto_4.jpg",
         "t": "Montaje interno IP-66 de HMI Delta DOP-107BV",
         "d": "Vista interior de la puerta con grado de protección IP-66, empaque perimetral, fijación mecánica y conectividad 24V DC, COM, USB y LAN de la HMI."
+      },
+      {
+        "type": "video",
+        "youtubeId": "GPGo_zwm7fA",
+        "src": "assets/portfolio/auto_3.jpg",
+        "t": "Video en operación: HMI Delta DOP-107BV",
+        "d": "Demostración funcional de acceso Control Maestro, parametrización de tamaño de etiqueta, velocidad de trabajo y secuencia de operación en planta."
       }
     ]
   },

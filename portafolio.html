@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+        content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self';">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Portafolio de Proyectos — VyE Ingeniería</title>
     <meta name="description"
@@ -16,7 +16,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=2.1.3">
+    <link rel="stylesheet" href="style.css?v=2.1.4">
     <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
@@ -55,7 +55,7 @@
             <!-- BLOQUE 1: AUTOMATIZACIÓN INDUSTRIAL & DISEÑO MECATRÓNICO -->
             <p class="portafolio-group-label" data-reveal>Automatización industrial, control y diseño mecatrónico</p>
             <div class="proj-grid proj-grid--2" data-reveal>
-                <article class="proj-card" data-proj="automatizacion" tabindex="0" role="button" aria-label="Ver 5 evidencias de Automatización Industrial, PLC y HMI">
+                <article class="proj-card" data-proj="automatizacion" tabindex="0" role="button" aria-label="Ver 6 evidencias de Automatización Industrial, PLC y HMI">
                     <div class="proj-card__main">
                         <div class="proj-card__cover proj-card__cover--center">
                             <img src="assets/portfolio/auto_0.jpg" alt="Banda transportadora automatizada con sensores 24V y sistema neumático FRL" loading="eager">
@@ -73,7 +73,7 @@
                             <img class="proj-card__avatar" src="assets/Isotipo Vye.png" alt="VyE">
                             <span class="proj-card__author-name">Mecatrónica IPN</span>
                         </div>
-                        <span class="proj-card__date">Ver 5 evidencias ↗</span>
+                        <span class="proj-card__date">Ver 6 evidencias ↗</span>
                     </div>
                 </article>
 
@@ -98,6 +98,66 @@
                         <span class="proj-card__date">Ver 9 evidencias ↗</span>
                     </div>
                 </article>
+            </div>
+
+            <div class="feat-box auto-demo-box" id="demo-hmi" data-reveal>
+                <div class="feat-box__header">
+                    <div class="feat-box__tag-wrap">
+                        <span class="feat-box__badge">DEMO EN OPERACIÓN</span>
+                        <span class="feat-box__subtag">PLANTA DE VELAS · HMI DELTA DOP-107BV</span>
+                    </div>
+                    <span class="feat-box__note">Reproducción en sitio · Inicia en silencio</span>
+                </div>
+
+                <div class="auto-demo-grid">
+                    <div class="feat-main">
+                        <div class="feat-main__browser-bar">
+                            <div class="feat-main__browser-dots">
+                                <span></span><span></span><span></span>
+                            </div>
+                            <span class="feat-main__browser-title">HMI Delta · Control Maestro &amp; Parámetros de Operación</span>
+                            <span class="feat-main__browser-zoom">Solo reproducción</span>
+                        </div>
+                        <div class="video-stage">
+                            <button
+                                type="button"
+                                class="video-facade"
+                                data-yt-facade="GPGo_zwm7fA"
+                                data-yt-title="Demostración en operación HMI Delta DOP-107BV"
+                                aria-label="Reproducir demostración en video de HMI Delta DOP-107BV silenciada al inicio">
+                                <img class="video-facade__poster" src="assets/portfolio/auto_3.jpg" alt="Gabinete industrial con pantalla HMI Delta DOP-107BV" loading="lazy">
+                                <span class="video-facade__overlay">
+                                    <span class="video-facade__play" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                            <path d="M8 5.14v14l11-7-11-7Z"/>
+                                        </svg>
+                                    </span>
+                                    <span class="video-facade__title">Ver HMI Delta en funcionamiento</span>
+                                    <span class="video-facade__hint">Clic para reproducir · Inicia en mute (0:37)</span>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="feat-side">
+                        <h3 class="feat-side__title">Interfaz hombre-máquina en planta</h3>
+                        <p class="feat-side__desc">
+                            Video demostrativo de la pantalla táctil Delta programada para operación continua, acceso seguro y ajuste de variables en línea.
+                        </p>
+
+                        <ul class="feat-list">
+                            <li><strong>Control por niveles:</strong> Acceso autenticado a <em>Modo Control Maestro</em> desde teclado en pantalla.</li>
+                            <li><strong>Parametrización en vivo:</strong> Selección rápida de tamaño de etiqueta y velocidad de trabajo.</li>
+                            <li><strong>Visor contenido:</strong> Reproduce aquí mismo en silencio inicial con control para avanzar y retroceder.</li>
+                        </ul>
+
+                        <div class="auto-demo-actions">
+                            <button type="button" class="btn btn--outline btn--square" data-open-proj="automatizacion">
+                                Ver las 6 evidencias en galería →
+                            </button>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <!-- BLOQUE 2: SOFTWARE A LA MEDIDA EN PRODUCCIÓN -->
@@ -268,6 +328,7 @@
             <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Pantalla anterior">‹</button>
             <figure class="lb-figure">
                 <img id="lbImg" src="assets/portfolio/auto_0.jpg" alt="Evidencia de proyecto VyE" />
+                <div class="lb-media-frame" id="lbVideoWrap" hidden></div>
                 <figcaption class="lb-caption">
                     <b id="lbCapT"></b>
                     <p id="lbCapD"></p>
@@ -280,18 +341,18 @@
 
     <div data-component="whatsapp"></div>
 
-    <script defer src="js/core/config.js?v=2.1.3"></script>
-    <script defer src="js/core/dom.js?v=2.1.3"></script>
-    <script defer src="js/core/cookies.js?v=2.1.3"></script>
-    <script defer src="js/data/portfolio.js?v=2.1.3"></script>
-    <script defer src="js/components/preloader.js?v=2.1.3"></script>
-    <script defer src="js/components/navbar.js?v=2.1.3"></script>
-    <script defer src="js/components/footer.js?v=2.1.3"></script>
-    <script defer src="js/components/whatsapp.js?v=2.1.3"></script>
-    <script defer src="js/components/cookie-banner.js?v=2.1.3"></script>
-    <script defer src="js/modules/reveal.js?v=2.1.3"></script>
-    <script defer src="js/modules/portfolio.js?v=2.1.3"></script>
-    <script defer src="js/main.js?v=2.1.3"></script>
+    <script defer src="js/core/config.js?v=2.1.4"></script>
+    <script defer src="js/core/dom.js?v=2.1.4"></script>
+    <script defer src="js/core/cookies.js?v=2.1.4"></script>
+    <script defer src="js/data/portfolio.js?v=2.1.4"></script>
+    <script defer src="js/components/preloader.js?v=2.1.4"></script>
+    <script defer src="js/components/navbar.js?v=2.1.4"></script>
+    <script defer src="js/components/footer.js?v=2.1.4"></script>
+    <script defer src="js/components/whatsapp.js?v=2.1.4"></script>
+    <script defer src="js/components/cookie-banner.js?v=2.1.4"></script>
+    <script defer src="js/modules/reveal.js?v=2.1.4"></script>
+    <script defer src="js/modules/portfolio.js?v=2.1.4"></script>
+    <script defer src="js/main.js?v=2.1.4"></script>
 </body>
 
 </html>

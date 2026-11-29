@@ -33,7 +33,7 @@
     }
 
     VyE.config = {
-        version: '2.1.3',
+        version: '2.1.4',
         brand: {
             name: 'VyE Ingeniería',
             shortName: 'VYE',

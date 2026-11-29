@@ -116,6 +116,28 @@
     box-shadow: 0 12px 40px rgba(0, 0, 0, 0.85);
 }
 
+.lb-figure [hidden] {
+    display: none !important;
+}
+
+.lb-media-frame {
+    width: min(960px, 84vw);
+    aspect-ratio: 16 / 9;
+    max-height: 68vh;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: #000;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.85);
+}
+
+.lb-media-frame iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+
 .lb-caption {
     margin-top: 0.8rem;
     color: var(--gray-300);

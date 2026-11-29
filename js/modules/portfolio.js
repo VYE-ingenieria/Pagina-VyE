@@ -5,11 +5,87 @@
     'use strict';
 
     const VyE = (global.VyE = global.VyE || {});
+    const YOUTUBE_ID_RE = /^[a-zA-Z0-9_-]{11}$/;
+
+    function isHttpOrigin() {
+        return Boolean(
+            global.location &&
+            (global.location.protocol === 'http:' || global.location.protocol === 'https:')
+        );
+    }
+
+    /** Construye el reproductor YouTube sin cookies, silenciado al iniciar y bloqueado contra salidas externas. */
+    function createSandboxedYouTubeIframe(videoId, title, autoPlay) {
+        if (!YOUTUBE_ID_RE.test(videoId || '')) return null;
+
+        const params = [
+            'autoplay=' + (autoPlay ? '1' : '0'),
+            'mute=1',
+            'controls=1',
+            'rel=0',
+            'iv_load_policy=3',
+            'playsinline=1',
+            'fs=0'
+        ];
+
+        const iframe = document.createElement('iframe');
+        iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(videoId) + '?' + params.join('&');
+        iframe.title = title || 'Demostración técnica en video VyE Ingeniería';
+        iframe.loading = 'lazy';
+        iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+        iframe.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
+        // Sin allow-popups ni allow-top-navigation para impedir enlaces salientes hacia el canal externo.
+        iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-presentation');
+        return iframe;
+    }
+
+    function mountYouTubePlayer(container, options) {
+        if (!container || !options) return;
+        container.textContent = '';
+
+        if (!isHttpOrigin()) {
+            const note = document.createElement('div');
+            note.className = 'video-fallback';
+            const heading = document.createElement('strong');
+            heading.textContent = 'Reproducción disponible vía servidor HTTP/HTTPS';
+            const copy = document.createElement('p');
+            copy.textContent = 'Abre el sitio desde un servidor local (por ejemplo http://localhost:8000) o producción para cargar el video embebido de forma segura.';
+            note.appendChild(heading);
+            note.appendChild(copy);
+            container.appendChild(note);
+            return;
+        }
+
+        const iframe = createSandboxedYouTubeIframe(options.videoId, options.title, options.autoPlay !== false);
+        if (iframe) {
+            container.appendChild(iframe);
+        }
+    }
+
+    function bindVideoFacades() {
+        const facades = document.querySelectorAll('[data-yt-facade]');
+        facades.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                const videoId = btn.getAttribute('data-yt-facade');
+                const stage = btn.closest('.video-stage');
+                if (!stage || !videoId) return;
+                stage.classList.add('is-playing');
+                mountYouTubePlayer(stage, {
+                    videoId: videoId,
+                    title: btn.getAttribute('data-yt-title') || 'Video demostrativo VyE Ingeniería',
+                    autoPlay: true
+                });
+            });
+        });
+    }
 
     function init() {
         const thumbsBox = document.getElementById('featThumbs');
         const lb = document.getElementById('lb');
-        if (!thumbsBox && !lb) return;
+        const hasFacades = document.querySelector('[data-yt-facade]');
+        if (!thumbsBox && !lb && !hasFacades) return;
+
+        bindVideoFacades();
 
         let projects = VyE.data.PORTFOLIO_FALLBACK;
         let lbProj = null;
@@ -23,6 +99,7 @@
         const btnFeatViewAll = document.getElementById('btnFeatViewAll');
 
         const lbImg = document.getElementById('lbImg');
+        const lbVideoWrap = document.getElementById('lbVideoWrap');
         const lbTitle = document.getElementById('lbTitle');
         const lbCat = document.getElementById('lbCat');
         const lbCapT = document.getElementById('lbCapT');
@@ -32,12 +109,30 @@
         const lbPrev = document.getElementById('lbPrev');
         const lbNext = document.getElementById('lbNext');
 
+        function clearLbVideo() {
+            if (!lbVideoWrap) return;
+            lbVideoWrap.textContent = '';
+            lbVideoWrap.hidden = true;
+        }
+
         function renderLb() {
             if (!lbProj || !lbProj.shots || !lbProj.shots[lbIdx]) return;
             const s = lbProj.shots[lbIdx];
-            if (lbImg) {
-                lbImg.src = s.src;
-                lbImg.alt = s.t + ' — ' + lbProj.title;
+            if (s.youtubeId && lbVideoWrap) {
+                if (lbImg) lbImg.hidden = true;
+                lbVideoWrap.hidden = false;
+                mountYouTubePlayer(lbVideoWrap, {
+                    videoId: s.youtubeId,
+                    title: s.t + ' — ' + lbProj.title,
+                    autoPlay: true
+                });
+            } else {
+                clearLbVideo();
+                if (lbImg) {
+                    lbImg.hidden = false;
+                    lbImg.src = s.src;
+                    lbImg.alt = s.t + ' — ' + lbProj.title;
+                }
             }
             if (lbCapT) lbCapT.textContent = s.t;
             if (lbCapD) lbCapD.textContent = s.d;
@@ -62,6 +157,7 @@
         }
 
         function closeLb() {
+            clearLbVideo();
             if (lb) {
                 lb.classList.remove('open');
                 document.body.style.overflow = '';
@@ -149,6 +245,12 @@
                     e.preventDefault();
                     openLb(card.getAttribute('data-proj'), 0);
                 }
+            });
+        });
+
+        document.querySelectorAll('[data-open-proj]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                openLb(btn.getAttribute('data-open-proj'), 0);
             });
         });
 

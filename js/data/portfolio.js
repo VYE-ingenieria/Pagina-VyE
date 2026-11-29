@@ -9,6 +9,7 @@
     const VyE = (global.VyE = global.VyE || {});
 
     const SAFE_ASSET_RE = /^assets\/portfolio\/[a-zA-Z0-9_-]+\.(png|jpe?g|webp)$/;
+    const SAFE_YOUTUBE_ID_RE = /^[a-zA-Z0-9_-]{11}$/;
     const FORBIDDEN_KEYS = { __proto__: true, constructor: true, prototype: true };
 
     const PORTFOLIO_FALLBACK = {
@@ -40,6 +41,13 @@
                     src: 'assets/portfolio/auto_4.jpg',
                     t: 'Montaje interno IP-66 de HMI Delta DOP-107BV',
                     d: 'Vista interior de la puerta con grado de protección IP-66, empaque perimetral, fijación mecánica y conectividad 24V DC, COM, USB y LAN de la HMI.'
+                },
+                {
+                    type: 'video',
+                    youtubeId: 'GPGo_zwm7fA',
+                    src: 'assets/portfolio/auto_3.jpg',
+                    t: 'Video en operación: HMI Delta DOP-107BV',
+                    d: 'Demostración funcional de acceso Control Maestro, parametrización de tamaño de etiqueta, velocidad de trabajo y secuencia de operación en planta.'
                 }
             ]
         },
@@ -251,19 +259,28 @@
             if (!entry || typeof entry !== 'object' || !Array.isArray(entry.shots)) return;
             const validShots = entry.shots
                 .filter(function (shot) {
-                    return (
+                    const hasValidSrc =
                         shot &&
                         typeof shot === 'object' &&
                         typeof shot.src === 'string' &&
-                        SAFE_ASSET_RE.test(shot.src)
-                    );
+                        SAFE_ASSET_RE.test(shot.src);
+                    if (!hasValidSrc) return false;
+                    if (shot.youtubeId !== undefined) {
+                        return typeof shot.youtubeId === 'string' && SAFE_YOUTUBE_ID_RE.test(shot.youtubeId);
+                    }
+                    return true;
                 })
                 .map(function (shot) {
-                    return {
+                    const normalized = {
                         src: shot.src,
                         t: typeof shot.t === 'string' ? shot.t.slice(0, 140) : '',
                         d: typeof shot.d === 'string' ? shot.d.slice(0, 400) : ''
                     };
+                    if (shot.youtubeId) {
+                        normalized.type = 'video';
+                        normalized.youtubeId = shot.youtubeId;
+                    }
+                    return normalized;
                 });
             if (!validShots.length) return;
             clean[key] = {
