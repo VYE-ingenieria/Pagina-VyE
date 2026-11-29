@@ -20,6 +20,7 @@
 
         if (VyE.modules) {
             if (VyE.modules.reveal) VyE.modules.reveal.init();
+            if (VyE.modules.heroBg) VyE.modules.heroBg.init();
             if (VyE.modules.heroInk) VyE.modules.heroInk.init();
             if (VyE.modules.heroShowcase) VyE.modules.heroShowcase.init();
             if (VyE.modules.portfolio) VyE.modules.portfolio.init();
