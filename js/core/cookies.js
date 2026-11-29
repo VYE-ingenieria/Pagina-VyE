@@ -91,9 +91,13 @@
     }
 
     function deleteCookie(name) {
-        document.cookie =
+        let cookieStr =
             encodeURIComponent(name) +
             '=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT; max-age=0; SameSite=Lax';
+        if (isHttps()) {
+            cookieStr += '; Secure';
+        }
+        document.cookie = cookieStr;
         if (global.location && global.location.protocol === 'file:') {
             const store = readFallbackStore();
             if (Object.prototype.hasOwnProperty.call(store, name)) {
@@ -101,6 +105,20 @@
                 writeFallbackStore(store);
             }
         }
+    }
+
+    function generateSessionId() {
+        const cryptoApi = global.crypto || global.msCrypto;
+        if (cryptoApi && typeof cryptoApi.getRandomValues === 'function') {
+            const bytes = new Uint8Array(8);
+            cryptoApi.getRandomValues(bytes);
+            let hex = '';
+            for (let i = 0; i < bytes.length; i += 1) {
+                hex += bytes[i].toString(16).padStart(2, '0');
+            }
+            return 'vye_' + hex;
+        }
+        return 'vye_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 10);
     }
 
     function defaultConsent() {
@@ -125,11 +143,15 @@
             if (!parsed || typeof parsed !== 'object' || parsed.version !== cfg.consentVersion) {
                 return defaultConsent();
             }
-            const cats = parsed.categories || {};
+            const cats = parsed.categories && typeof parsed.categories === 'object' ? parsed.categories : {};
+            const updatedAt =
+                typeof parsed.updatedAt === 'string' && !isNaN(Date.parse(parsed.updatedAt))
+                    ? parsed.updatedAt
+                    : null;
             return {
                 version: cfg.consentVersion,
                 decided: Boolean(parsed.decided),
-                updatedAt: parsed.updatedAt || null,
+                updatedAt: updatedAt,
                 categories: {
                     necessary: true,
                     preferences: Boolean(cats.preferences),
@@ -164,7 +186,7 @@
         if (consent.categories.analytics) {
             let sid = getCookie('vye_analytics_sid');
             if (!sid) {
-                sid = 'vye_' + Math.random().toString(36).slice(2, 10) + '_' + Date.now().toString(36);
+                sid = generateSessionId();
                 setCookie('vye_analytics_sid', sid, 30);
             }
             const currentViews = parseInt(getCookie('vye_pageview_count') || '0', 10) || 0;
@@ -174,13 +196,16 @@
         if (consent.categories.marketing && global.location && global.location.search) {
             const params = new URLSearchParams(global.location.search);
             const trackedKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'ref'];
-            const found = {};
+            const found = Object.create(null);
             let hasAny = false;
             trackedKeys.forEach(function (key) {
                 const v = params.get(key);
                 if (v) {
-                    found[key] = v.slice(0, 80);
-                    hasAny = true;
+                    const cleanVal = String(v).replace(/[\u0000-\u001F\u007F]/g, '').trim().slice(0, 80);
+                    if (cleanVal) {
+                        found[key] = cleanVal;
+                        hasAny = true;
+                    }
                 }
             });
             if (hasAny) {

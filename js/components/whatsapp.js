@@ -21,7 +21,7 @@
                 className: 'whatsapp-float',
                 id: 'whatsappFloat',
                 target: '_blank',
-                rel: 'noopener',
+                rel: 'noopener noreferrer',
                 attrs: { 'aria-label': 'Contactar por WhatsApp' }
             },
             [

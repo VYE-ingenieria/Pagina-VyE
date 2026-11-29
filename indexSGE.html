@@ -4,10 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>EduCore — Sistema Integral de Gestión Escolar</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="vye-globals.css?v=2.0.0">
-    <link rel="stylesheet" href="css/pages/educore.css?v=2.0.0">
+    <link rel="stylesheet" href="vye-globals.css?v=2.1.2">
+    <link rel="stylesheet" href="css/pages/educore.css?v=2.1.2">
     <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
@@ -56,7 +59,7 @@
             <li><a href="#planes"><span class="nav-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg></span> Planes</a></li>
             <li><a href="#faq"><span class="nav-icon">❓</span> Preguntas Frecuentes</a></li>
             <li><a href="#nosotros"><span class="nav-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect><path d="M9 22v-4h6v4"></path><path d="M8 6h.01"></path><path d="M16 6h.01"></path><path d="M12 6h.01"></path><path d="M12 10h.01"></path><path d="M12 14h.01"></path><path d="M16 10h.01"></path><path d="M16 14h.01"></path><path d="M8 10h.01"></path><path d="M8 14h.01"></path></svg></span> Acerca de Nosotros</a></li>
-            <li><a href="#" onclick="event.preventDefault();openM('mDemo')"><span class="nav-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></span> Solicitar
+            <li><a href="#mDemo" data-open-modal="mDemo"><span class="nav-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></span> Solicitar
                     Demo</a></li>
         </ul>
     </nav>
@@ -68,7 +71,7 @@
             <div class="modal-header">
                 <div class="modal-tag">Módulo 01 · Administración y Finanzas</div>
                 <h2>Gestión Financiera Completa</h2>
-                <button class="modal-close" onclick="closeM('m01')">✕</button>
+                <button type="button" class="modal-close" data-close-modal="m01" aria-label="Cerrar detalle">✕</button>
             </div>
             <div class="modal-body">
                 <p>El panel financiero centraliza cada peso que entra y sale de la institución. Directores y contadores
@@ -124,7 +127,7 @@
             <div class="modal-header">
                 <div class="modal-tag">Módulo 02 · Administración y Finanzas</div>
                 <h2>Cobranza Inteligente y Cero Fricción</h2>
-                <button class="modal-close" onclick="closeM('m02')">✕</button>
+                <button type="button" class="modal-close" data-close-modal="m02" aria-label="Cerrar detalle">✕</button>
             </div>
             <div class="modal-body">
                 <p>El ciclo de cobranza en una escuela es uno de los procesos que más tiempo y energía consume del
@@ -185,7 +188,7 @@
             <div class="modal-header">
                 <div class="modal-tag">Módulo 03 · Administración y Finanzas</div>
                 <h2>Conciliación Bancaria "Hands-Free"</h2>
-                <button class="modal-close" onclick="closeM('m03')">✕</button>
+                <button type="button" class="modal-close" data-close-modal="m03" aria-label="Cerrar detalle">✕</button>
             </div>
             <div class="modal-body">
                 <p>La conexión API directa con los bancos elimina uno de los procesos más tediosos y propensos a errores
@@ -236,7 +239,7 @@
             <div class="modal-header">
                 <div class="modal-tag">Módulo 04 · Administración y Finanzas</div>
                 <h2>Nómina y Recursos Humanos Automatizados</h2>
-                <button class="modal-close" onclick="closeM('m04')">✕</button>
+                <button type="button" class="modal-close" data-close-modal="m04" aria-label="Cerrar detalle">✕</button>
             </div>
             <div class="modal-body">
                 <p>EduCore gestiona el ciclo completo de los recursos humanos: desde el reclutamiento hasta la
@@ -292,7 +295,7 @@
             <div class="modal-header">
                 <div class="modal-tag">Módulo 05 · Administración y Finanzas</div>
                 <h2>CRM de Admisiones: Asegure el Crecimiento de su Matrícula</h2>
-                <button class="modal-close" onclick="closeM('m05')">✕</button>
+                <button type="button" class="modal-close" data-close-modal="m05" aria-label="Cerrar detalle">✕</button>
             </div>
             <div class="modal-body">
                 <p>La captación de nuevos alumnos es el motor de crecimiento de cualquier institución. EduCore convierte
@@ -355,7 +358,7 @@
             <div class="modal-header">
                 <div class="modal-tag">Módulo 06 · Gestión Académica</div>
                 <h2>Control de Asistencias: Seguridad y Precisión en Tiempo Real</h2>
-                <button class="modal-close" onclick="closeM('m06')">✕</button>
+                <button type="button" class="modal-close" data-close-modal="m06" aria-label="Cerrar detalle">✕</button>
             </div>
             <div class="modal-body">
                 <p>El control de asistencias es mucho más que pasar lista. EduCore lo convierte en una herramienta de
@@ -406,7 +409,7 @@
             <div class="modal-header">
                 <div class="modal-tag">Módulo 08 · Gestión Académica</div>
                 <h2>Horarios Inteligentes y Sustituciones Automáticas</h2>
-                <button class="modal-close" onclick="closeM('m08')">✕</button>
+                <button type="button" class="modal-close" data-close-modal="m08" aria-label="Cerrar detalle">✕</button>
             </div>
             <div class="modal-body">
                 <p>Generar el horario escolar es un rompecabezas de cientos de variables. Lo que antes tomaba días de
@@ -462,7 +465,7 @@
             <div class="modal-header">
                 <div class="modal-tag">Módulo 10 · Gestión Académica</div>
                 <h2>Expediente Médico y Seguridad del Alumno</h2>
-                <button class="modal-close" onclick="closeM('m10')">✕</button>
+                <button type="button" class="modal-close" data-close-modal="m10" aria-label="Cerrar detalle">✕</button>
             </div>
             <div class="modal-body">
                 <p>La seguridad y el bienestar de los alumnos es la prioridad número uno de cualquier institución — y el
@@ -517,7 +520,7 @@
             <div class="modal-header">
                 <div class="modal-tag">Módulo 12 · Plataforma de Aprendizaje (LMS)</div>
                 <h2>Contenidos y Temario Abierto para Padres y Alumnos</h2>
-                <button class="modal-close" onclick="closeM('m12')">✕</button>
+                <button type="button" class="modal-close" data-close-modal="m12" aria-label="Cerrar detalle">✕</button>
             </div>
             <div class="modal-body">
                 <p>Los padres de familia actuales quieren entender exactamente qué aprende su hijo. EduCore ofrece algo
@@ -571,7 +574,7 @@
             <div class="modal-header">
                 <div class="modal-tag">Módulo 13 · Plataforma de Aprendizaje (LMS)</div>
                 <h2>Rutas de Aprendizaje Adaptativas</h2>
-                <button class="modal-close" onclick="closeM('m13')">✕</button>
+                <button type="button" class="modal-close" data-close-modal="m13" aria-label="Cerrar detalle">✕</button>
             </div>
             <div class="modal-body">
                 <p>No todos los alumnos aprenden al mismo ritmo ni de la misma manera. EduCore analiza continuamente el
@@ -621,7 +624,7 @@
             <div class="modal-header">
                 <div class="modal-tag">Módulo 15 · Apps y Comunicación</div>
                 <h2>Una App, Toda la Comunidad</h2>
-                <button class="modal-close" onclick="closeM('m15')">✕</button>
+                <button type="button" class="modal-close" data-close-modal="m15" aria-label="Cerrar detalle">✕</button>
             </div>
             <div class="modal-body">
                 <p>EduCore es una sola aplicación con perfiles inteligentes diferenciados para padres, alumnos y
@@ -684,7 +687,7 @@
             <div class="modal-header">
                 <div class="modal-tag">Módulo 17 · Apps y Comunicación</div>
                 <h2>Gestión del Transporte Escolar</h2>
-                <button class="modal-close" onclick="closeM('m17')">✕</button>
+                <button type="button" class="modal-close" data-close-modal="m17" aria-label="Cerrar detalle">✕</button>
             </div>
             <div class="modal-body">
                 <p>Para las escuelas que ofrecen servicio de transporte, EduCore transforma la logística de rutas en una
@@ -737,30 +740,30 @@
             <div class="modal-header">
                 <div class="modal-tag">Solicitar demostración</div>
                 <h2>Agende su demostración gratuita</h2>
-                <button class="modal-close" onclick="closeM('mDemo')">✕</button>
+                <button type="button" class="modal-close" data-close-modal="mDemo" aria-label="Cerrar solicitud de demostración">✕</button>
             </div>
             <div class="modal-body">
                 <p>Complete el siguiente formulario y un asesor de EduCore se comunicará con usted en menos de 24 horas
                     para coordinar una demostración personalizada del sistema, sin costo ni compromiso.</p>
-                <form class="demo-form" onsubmit="handleDemoSubmit(event)">
+                <form class="demo-form" id="demoForm">
                     <div class="form-row">
                         <div class="form-group">
                             <label>Nombre completo <span class="required">*</span></label>
-                            <input type="text" id="demo-name" placeholder="Ej. Juan García López" required>
+                            <input type="text" id="demo-name" maxlength="100" placeholder="Ej. Juan García López" required>
                         </div>
                         <div class="form-group">
                             <label>Correo electrónico <span class="required">*</span></label>
-                            <input type="email" id="demo-email" placeholder="Ej. director@miescuela.edu.mx" required>
+                            <input type="email" id="demo-email" maxlength="120" placeholder="Ej. director@miescuela.edu.mx" required>
                         </div>
                     </div>
                     <div class="form-row">
                         <div class="form-group">
                             <label>Teléfono <span class="required">*</span></label>
-                            <input type="tel" id="demo-phone" placeholder="Ej. 55 1234 5678" required>
+                            <input type="tel" id="demo-phone" maxlength="40" placeholder="Ej. 55 1234 5678" required>
                         </div>
                         <div class="form-group">
                             <label>Nombre de su institución <span class="required">*</span></label>
-                            <input type="text" id="demo-institution" placeholder="Ej. Colegio Reforma" required>
+                            <input type="text" id="demo-institution" maxlength="120" placeholder="Ej. Colegio Reforma" required>
                         </div>
                     </div>
                     <div class="form-row">
@@ -837,7 +840,7 @@
             basadas en
             datos en tiempo real. Nuestro sistema no solo registra información — aprende, recomienda y actúa.</p>
         <div class="hero-cta-row">
-            <button type="button" class="hero-cta-primary" onclick="openM('mDemo')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg> Solicitar demo gratuita</button>
+            <button type="button" class="hero-cta-primary" data-open-modal="mDemo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg> Solicitar demo gratuita</button>
             <a href="#modulos" class="hero-cta-secondary">Explorar módulos ↓</a>
         </div>
         <div class="hero-metrics">
@@ -976,7 +979,7 @@
             </div>
             <div class="cards-grid grid-5-custom">
 
-                <div class="card card-teal clickable" onclick="openM('m01')">
+                <div class="card card-teal clickable" data-open-modal="m01" role="button" tabindex="0">
                     <div class="card-number">Módulo 01</div>
                     <h4>Gestión financiera completa</h4>
                     <p>Visibilidad total de cada peso: flujo de caja, proyecciones y simulaciones financieras en tiempo
@@ -986,7 +989,7 @@
                     <span class="card-more">Ver detalle completo</span>
                 </div>
 
-                <div class="card card-teal clickable" onclick="openM('m02')">
+                <div class="card card-teal clickable" data-open-modal="m02" role="button" tabindex="0">
                     <div class="card-number">Módulo 02</div>
                     <h4>Cobranza inteligente y cero fricción</h4>
                     <p>Cargos automáticos, recordatorios proactivos y pago en línea — sin perseguir cobros manualmente.
@@ -996,7 +999,7 @@
                     <span class="card-more">Ver detalle completo</span>
                 </div>
 
-                <div class="card card-teal clickable" onclick="openM('m03')">
+                <div class="card card-teal clickable" data-open-modal="m03" role="button" tabindex="0">
                     <div class="card-number">Módulo 03</div>
                     <h4>Conciliación bancaria "Hands-Free"</h4>
                     <p>Conexión API directa con bancos: identifica pagos, asigna al alumno y envía recibo
@@ -1006,7 +1009,7 @@
                     <span class="card-more">Ver detalle completo</span>
                 </div>
 
-                <div class="card card-teal clickable" onclick="openM('m04')">
+                <div class="card card-teal clickable" data-open-modal="m04" role="button" tabindex="0">
                     <div class="card-number">Módulo 04</div>
                     <h4>Nómina y recursos humanos</h4>
                     <p>Cálculo automático de nómina, ISR e IMSS cruzando asistencia biométrica con contratos.</p>
@@ -1015,7 +1018,7 @@
                     <span class="card-more">Ver detalle completo</span>
                 </div>
 
-                <div class="card card-teal clickable" onclick="openM('m05')">
+                <div class="card card-teal clickable" data-open-modal="m05" role="button" tabindex="0">
                     <div class="card-number">Módulo 05</div>
                     <h4>CRM de admisiones</h4>
                     <p>Inscripción 100% digital en 5 minutos con validación de documentos por IA y firma electrónica.
@@ -1039,7 +1042,7 @@
             </div>
             <div class="cards-grid grid-6-custom">
 
-                <div class="card card-blue clickable" onclick="openM('m06')">
+                <div class="card card-blue clickable" data-open-modal="m06" role="button" tabindex="0">
                     <div class="card-number">Módulo 06</div>
                     <h4>Control de asistencias en tiempo real</h4>
                     <p>El alumno pasa su credencial y el padre recibe notificación al instante — sin perder clase.</p>
@@ -1056,7 +1059,7 @@
                             class="badge badge-blue">Historial académico</span></div>
                 </div>
 
-                <div class="card card-blue clickable" onclick="openM('m08')">
+                <div class="card card-blue clickable" data-open-modal="m08" role="button" tabindex="0">
                     <div class="card-number">Módulo 08</div>
                     <h4>Horarios inteligentes y sustituciones</h4>
                     <p>Horarios sin conflictos en minutos; sustitución automática de maestros antes del primer timbre.
@@ -1075,7 +1078,7 @@
                             class="badge badge-blue">IA para planeación</span></div>
                 </div>
 
-                <div class="card card-blue clickable" onclick="openM('m10')">
+                <div class="card card-blue clickable" data-open-modal="m10" role="button" tabindex="0">
                     <div class="card-number">Módulo 10</div>
                     <h4>Expediente médico y seguridad</h4>
                     <p>Ficha médica completa accesible al instante; notificación automática a padres ante cualquier
@@ -1108,7 +1111,7 @@
             </div>
             <div class="cards-grid grid-3-custom">
 
-                <div class="card card-gold clickable" onclick="openM('m12')">
+                <div class="card card-gold clickable" data-open-modal="m12" role="button" tabindex="0">
                     <div class="card-number">Módulo 12</div>
                     <h4>Contenidos y temario abierto</h4>
                     <p>Programa completo por materia con videos y recursos — padres y alumnos acceden 24/7.</p>
@@ -1117,7 +1120,7 @@
                     <span class="card-more">Ver detalle completo</span>
                 </div>
 
-                <div class="card card-gold clickable" onclick="openM('m13')">
+                <div class="card card-gold clickable" data-open-modal="m13" role="button" tabindex="0">
                     <div class="card-number">Módulo 13</div>
                     <h4>Rutas de aprendizaje adaptativas</h4>
                     <p>Contenidos que se ajustan al ritmo de cada alumno: refuerzo o enriquecimiento automático.</p>
@@ -1149,7 +1152,7 @@
             </div>
             <div class="cards-grid grid-3-custom">
 
-                <div class="card card-coral clickable" onclick="openM('m15')">
+                <div class="card card-coral clickable" data-open-modal="m15" role="button" tabindex="0">
                     <div class="card-number">Módulo 15</div>
                     <h4>App unificada para toda la comunidad</h4>
                     <p>Tres perfiles inteligentes en una sola App: pagos, calificaciones, LMS y transporte integrados.
@@ -1168,7 +1171,7 @@
                             class="badge badge-coral">WhatsApp integrado</span></div>
                 </div>
 
-                <div class="card card-coral clickable" onclick="openM('m17')">
+                <div class="card card-coral clickable" data-open-modal="m17" role="button" tabindex="0">
                     <div class="card-number">Módulo 17</div>
                     <h4>Gestión del transporte escolar</h4>
                     <p>GPS en tiempo real, optimización de rutas y alertas de abordaje alumno por alumno.</p>
@@ -1604,7 +1607,7 @@
         <div class="faq-list" id="faqList">
 
             <div class="faq-item">
-                <button class="faq-question" onclick="toggleFaq(this)">
+                <button type="button" class="faq-question" data-faq-toggle aria-expanded="false">
                     ¿Cuánto tiempo tarda la implementación?
                     <span class="faq-chevron">▾</span>
                 </button>
@@ -1617,7 +1620,7 @@
             </div>
 
             <div class="faq-item">
-                <button class="faq-question" onclick="toggleFaq(this)">
+                <button type="button" class="faq-question" data-faq-toggle aria-expanded="false">
                     ¿Qué pasa con los datos que ya tenemos en hojas de cálculo?
                     <span class="faq-chevron">▾</span>
                 </button>
@@ -1630,7 +1633,7 @@
             </div>
 
             <div class="faq-item">
-                <button class="faq-question" onclick="toggleFaq(this)">
+                <button type="button" class="faq-question" data-faq-toggle aria-expanded="false">
                     ¿Necesitamos cambiar toda la infraestructura tecnológica?
                     <span class="faq-chevron">▾</span>
                 </button>
@@ -1644,7 +1647,7 @@
             </div>
 
             <div class="faq-item">
-                <button class="faq-question" onclick="toggleFaq(this)">
+                <button type="button" class="faq-question" data-faq-toggle aria-expanded="false">
                     ¿Qué tan segura está nuestra información?
                     <span class="faq-chevron">▾</span>
                 </button>
@@ -1657,7 +1660,7 @@
             </div>
 
             <div class="faq-item">
-                <button class="faq-question" onclick="toggleFaq(this)">
+                <button type="button" class="faq-question" data-faq-toggle aria-expanded="false">
                     ¿Qué soporte técnico incluye?
                     <span class="faq-chevron">▾</span>
                 </button>
@@ -1670,7 +1673,7 @@
             </div>
 
             <div class="faq-item">
-                <button class="faq-question" onclick="toggleFaq(this)">
+                <button type="button" class="faq-question" data-faq-toggle aria-expanded="false">
                     ¿Funciona para escuelas pequeñas o solo para instituciones grandes?
                     <span class="faq-chevron">▾</span>
                 </button>
@@ -1687,7 +1690,7 @@
     </section>
 
     <!-- ══ FLOATING CTA ══ -->
-    <button type="button" class="floating-cta" id="floatingCta" onclick="openM('mDemo')"
+    <button type="button" class="floating-cta" id="floatingCta" data-open-modal="mDemo"
         aria-label="Solicitar demo gratuita">
         <span class="floating-cta-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></span>
         <span>Demo gratuita</span>
@@ -1696,15 +1699,15 @@
     <!-- ══ FOOTER ══ -->
     <footer id="footer" class="footer" data-component="footer"></footer>
 
-    <script defer src="js/core/config.js?v=2.0.0"></script>
-    <script defer src="js/core/dom.js?v=2.0.0"></script>
-    <script defer src="js/core/cookies.js?v=2.0.0"></script>
-    <script defer src="js/components/preloader.js?v=2.0.0"></script>
-    <script defer src="js/components/navbar.js?v=2.0.0"></script>
-    <script defer src="js/components/footer.js?v=2.0.0"></script>
-    <script defer src="js/components/cookie-banner.js?v=2.0.0"></script>
-    <script defer src="js/modules/educore.js?v=2.0.0"></script>
-    <script defer src="js/main.js?v=2.0.0"></script>
+    <script defer src="js/core/config.js?v=2.1.2"></script>
+    <script defer src="js/core/dom.js?v=2.1.2"></script>
+    <script defer src="js/core/cookies.js?v=2.1.2"></script>
+    <script defer src="js/components/preloader.js?v=2.1.2"></script>
+    <script defer src="js/components/navbar.js?v=2.1.2"></script>
+    <script defer src="js/components/footer.js?v=2.1.2"></script>
+    <script defer src="js/components/cookie-banner.js?v=2.1.2"></script>
+    <script defer src="js/modules/educore.js?v=2.1.2"></script>
+    <script defer src="js/main.js?v=2.1.2"></script>
 </body>
 
 </html>

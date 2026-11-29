@@ -26,7 +26,7 @@
         if (consent.categories.marketing) activeNames.push('Campaña');
 
         nodes.forEach(function (node) {
-            node.innerHTML = '';
+            node.textContent = '';
             if (!consent.decided) {
                 node.appendChild(
                     createEl('span', null, [

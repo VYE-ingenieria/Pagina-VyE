@@ -1,90 +1,138 @@
 /* ================================================================
    VyE INGENIERÍA — MÓDULO EDUCORE (indexSGE.html)
+   Gestión segura sin handlers inline ni exposición global innecesaria.
    ================================================================ */
 (function (global) {
     'use strict';
 
     const VyE = (global.VyE = global.VyE || {});
 
+    function cleanInput(value, maxLen) {
+        return String(value || '')
+            .replace(/[\u0000-\u001F\u007F]/g, ' ')
+            .trim()
+            .slice(0, maxLen);
+    }
+
+    function openM(id) {
+        if (!id) return;
+        const modal = document.getElementById(id);
+        if (!modal) return;
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        const closeBtn = modal.querySelector('.modal-close');
+        if (closeBtn) closeBtn.focus();
+    }
+
+    function closeM(id) {
+        if (!id) return;
+        const modal = document.getElementById(id);
+        if (!modal) return;
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
+    }
+
+    function toggleFaq(btn) {
+        const item = btn && btn.parentElement;
+        if (!item) return;
+        const isActive = item.classList.contains('active');
+        document.querySelectorAll('.faq-item').forEach(function (el) {
+            el.classList.remove('active');
+            const trigger = el.querySelector('.faq-question');
+            if (trigger) trigger.setAttribute('aria-expanded', 'false');
+        });
+        if (!isActive) {
+            item.classList.add('active');
+            btn.setAttribute('aria-expanded', 'true');
+        }
+    }
+
+    function handleDemoSubmit(e) {
+        e.preventDefault();
+        const form = e.target;
+        const nombre = cleanInput(document.getElementById('demo-name')?.value, 100);
+        const institucion = cleanInput(document.getElementById('demo-institution')?.value, 120);
+        const plan = cleanInput(document.getElementById('demo-plan')?.value, 60);
+        const correo = cleanInput(document.getElementById('demo-email')?.value, 120);
+        const telefono = cleanInput(document.getElementById('demo-phone')?.value, 40);
+
+        const msgLines = [
+            'Hola VyE, solicito una demostración de EduCore.',
+            nombre ? 'Nombre: ' + nombre : '',
+            institucion ? 'Institución: ' + institucion : '',
+            plan ? 'Paquete de interés: ' + plan : '',
+            correo ? 'Correo: ' + correo : '',
+            telefono ? 'Teléfono: ' + telefono : ''
+        ].filter(Boolean);
+
+        const waUrl = VyE.config.contact.whatsappUrl(msgLines.join('\n'));
+        if (waUrl.indexOf('https://wa.me/') !== 0) return;
+
+        let feedback = document.getElementById('demoFeedback');
+        if (!feedback) {
+            feedback = VyE.dom.createEl('div', { id: 'demoFeedback', className: 'demo-feedback' });
+            form.parentElement.appendChild(feedback);
+        }
+
+        feedback.textContent = '';
+        feedback.hidden = false;
+        feedback.appendChild(
+            VyE.dom.createEl('p', {
+                text:
+                    'Solicitud registrada para ' +
+                    (institucion || 'tu institución') +
+                    '. Puedes agilizar la agenda abriendo este resumen directo por WhatsApp:'
+            })
+        );
+        feedback.appendChild(
+            VyE.dom.createEl('a', {
+                href: waUrl,
+                target: '_blank',
+                rel: 'noopener noreferrer',
+                className: 'btn btn--whatsapp btn--sm',
+                text: 'Continuar por WhatsApp →'
+            })
+        );
+
+        form.reset();
+    }
+
     function init() {
         if (!document.body.classList.contains('educore-page')) return;
 
-        function openM(id) {
-            const modal = document.getElementById(id);
-            if (!modal) return;
-            modal.classList.add('open');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeM(id) {
-            const modal = document.getElementById(id);
-            if (!modal) return;
-            modal.classList.remove('open');
-            document.body.style.overflow = '';
-        }
-
-        function toggleFaq(btn) {
-            const item = btn && btn.parentElement;
-            if (!item) return;
-            const isActive = item.classList.contains('active');
-            document.querySelectorAll('.faq-item.active').forEach(function (el) {
-                el.classList.remove('active');
+        document.querySelectorAll('[data-open-modal]').forEach(function (trigger) {
+            trigger.addEventListener('click', function (e) {
+                const modalId = trigger.getAttribute('data-open-modal');
+                if (!modalId) return;
+                if (trigger.tagName === 'A') e.preventDefault();
+                openM(modalId);
             });
-            if (!isActive) item.classList.add('active');
-        }
-
-        function handleDemoSubmit(e) {
-            e.preventDefault();
-            const form = e.target;
-            const nombre = (document.getElementById('demo-name')?.value || '').trim();
-            const institucion = (document.getElementById('demo-institution')?.value || '').trim();
-            const plan = (document.getElementById('demo-plan')?.value || '').trim();
-            const correo = (document.getElementById('demo-email')?.value || '').trim();
-            const telefono = (document.getElementById('demo-phone')?.value || '').trim();
-
-            const msgLines = [
-                'Hola VyE, solicito una demostración de EduCore.',
-                nombre ? 'Nombre: ' + nombre : '',
-                institucion ? 'Institución: ' + institucion : '',
-                plan ? 'Paquete de interés: ' + plan : '',
-                correo ? 'Correo: ' + correo : '',
-                telefono ? 'Teléfono: ' + telefono : ''
-            ].filter(Boolean);
-
-            const waUrl = VyE.config.contact.whatsappUrl(msgLines.join('\n'));
-            let feedback = document.getElementById('demoFeedback');
-            if (!feedback) {
-                feedback = VyE.dom.createEl('div', { id: 'demoFeedback', className: 'demo-feedback' });
-                form.parentElement.appendChild(feedback);
+            if (trigger.getAttribute('role') === 'button') {
+                trigger.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        openM(trigger.getAttribute('data-open-modal'));
+                    }
+                });
             }
+        });
 
-            feedback.innerHTML = '';
-            feedback.hidden = false;
-            feedback.appendChild(
-                VyE.dom.createEl('p', {
-                    text:
-                        'Solicitud registrada para ' +
-                        (institucion || 'tu institución') +
-                        '. Puedes agilizar la agenda abriendo este resumen directo por WhatsApp:'
-                })
-            );
-            feedback.appendChild(
-                VyE.dom.createEl('a', {
-                    href: waUrl,
-                    target: '_blank',
-                    rel: 'noopener',
-                    className: 'btn btn--whatsapp btn--sm',
-                    text: 'Continuar por WhatsApp →'
-                })
-            );
+        document.querySelectorAll('[data-close-modal]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                closeM(btn.getAttribute('data-close-modal'));
+            });
+        });
 
-            form.reset();
+        document.querySelectorAll('[data-faq-toggle]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                toggleFaq(btn);
+            });
+        });
+
+        const demoForm = document.getElementById('demoForm');
+        if (demoForm) {
+            demoForm.addEventListener('submit', handleDemoSubmit);
         }
-
-        global.openM = openM;
-        global.closeM = closeM;
-        global.toggleFaq = toggleFaq;
-        global.handleDemoSubmit = handleDemoSubmit;
 
         document.querySelectorAll('.modal-overlay').forEach(function (overlay) {
             overlay.addEventListener('click', function (e) {
@@ -141,5 +189,9 @@
     }
 
     VyE.modules = VyE.modules || {};
-    VyE.modules.educore = { init: init };
+    VyE.modules.educore = {
+        init: init,
+        openModal: openM,
+        closeModal: closeM
+    };
 })(window);

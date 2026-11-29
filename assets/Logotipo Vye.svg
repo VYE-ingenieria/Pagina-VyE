@@ -1,69 +1,11 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!-- Created with Inkscape (http://www.inkscape.org/) -->
-
-<svg
-   width="35.612392mm"
-   height="9.5mm"
-   viewBox="0 0 35.612392 9.5"
-   version="1.1"
-   id="svg1"
-   xml:space="preserve"
-   inkscape:version="1.4.2 (f4327f4, 2025-05-13)"
-   sodipodi:docname="TARJETA DE PRESENTACION.svg"
-   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
-   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
-   xmlns="http://www.w3.org/2000/svg"
-   xmlns:svg="http://www.w3.org/2000/svg"><sodipodi:namedview
-     id="namedview1"
-     pagecolor="#505050"
-     bordercolor="#eeeeee"
-     borderopacity="1"
-     inkscape:showpageshadow="0"
-     inkscape:pageopacity="0"
-     inkscape:pagecheckerboard="0"
-     inkscape:deskcolor="#505050"
-     inkscape:document-units="mm"
-     showgrid="true"
-     inkscape:zoom="1"
-     inkscape:cx="393.99999"
-     inkscape:cy="344.49999"
-     inkscape:window-width="1366"
-     inkscape:window-height="697"
-     inkscape:window-x="-8"
-     inkscape:window-y="-8"
-     inkscape:window-maximized="1"
-     inkscape:current-layer="layer1"
-     showguides="false"><inkscape:page
-       x="0"
-       y="2.2909692e-16"
-       width="35.612392"
-       height="9.500001"
-       id="page2"
-       margin="0"
-       bleed="0" /></sodipodi:namedview><defs
-     id="defs1" /><g
-     inkscape:label="Capa 1"
-     inkscape:groupmode="layer"
-     id="layer1"
-     transform="translate(-87.193806,-10.33535)"><g
-       id="g1"
-       transform="translate(-14.197248,-126.6642)"
-       inkscape:export-filename="g1.png"
-       inkscape:export-xdpi="500"
-       inkscape:export-ydpi="500"><path
-         style="fill:#ffffff;fill-opacity:1;stroke:#94683c;stroke-width:0;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
-         d="m 106.54106,146.49955 h 1.25 l 5.14999,-9.5 h -1.79999 l -3.97213,7.25 -3.97787,-7.25 h -1.80001 z"
-         id="path32"
-         sodipodi:nodetypes="cccccccc" /><path
-         style="fill:#ffffff;fill-opacity:1;stroke:#94683c;stroke-width:0;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
-         d="m 119.44519,146.49955 h 1.49999 v -4 l 4.74997,-5.5 h -2.24998 l -3.24999,4.15 -3.24998,-4.15 h -2.24999 l 4.74998,5.5 z"
-         id="path33"
-         sodipodi:nodetypes="cccccccccc" /><path
-         style="fill:#ffffff;fill-opacity:1;stroke:#94683c;stroke-width:0;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
-         d="m 127.49445,140.9537 -0.0385,5.54585 h 7.78266 l 0.84937,-1.54884 h -6.99476 v -2.44817 h 4.3967 l 0.84937,-1.54884 z"
-         id="path37"
-         sodipodi:nodetypes="ccccccccc" /><path
-         style="fill:#f0d060;fill-opacity:1;stroke:#94683c;stroke-width:0;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
-         d="m 127.44771,138.73942 0.95413,-1.73987 8.60161,0.007 -0.96863,1.76463 z"
-         id="path38"
-         sodipodi:nodetypes="ccccc" /></g></g></svg>
+<svg width="35.612392mm" height="9.5mm" viewBox="0 0 35.612392 9.5" version="1.1" xmlns="http://www.w3.org/2000/svg">
+  <g transform="translate(-87.193806,-10.33535)">
+    <g transform="translate(-14.197248,-126.6642)">
+      <path style="fill:#ffffff;fill-opacity:1;stroke:#94683c;stroke-width:0;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1" d="m 106.54106,146.49955 h 1.25 l 5.14999,-9.5 h -1.79999 l -3.97213,7.25 -3.97787,-7.25 h -1.80001 z" />
+      <path style="fill:#ffffff;fill-opacity:1;stroke:#94683c;stroke-width:0;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1" d="m 119.44519,146.49955 h 1.49999 v -4 l 4.74997,-5.5 h -2.24998 l -3.24999,4.15 -3.24998,-4.15 h -2.24999 l 4.74998,5.5 z" />
+      <path style="fill:#ffffff;fill-opacity:1;stroke:#94683c;stroke-width:0;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1" d="m 127.49445,140.9537 -0.0385,5.54585 h 7.78266 l 0.84937,-1.54884 h -6.99476 v -2.44817 h 4.3967 l 0.84937,-1.54884 z" />
+      <path style="fill:#f0d060;fill-opacity:1;stroke:#94683c;stroke-width:0;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1" d="m 127.44771,138.73942 0.95413,-1.73987 8.60161,0.007 -0.96863,1.76463 z" />
+    </g>
+  </g>
+</svg>

@@ -16,7 +16,7 @@
         if (!footer) return;
 
         const { brand, contact, footer: footerCfg } = VyE.config;
-        footer.innerHTML = '';
+        footer.textContent = '';
 
         const brandBlock = createEl('div', { className: 'footer__brand' }, [
             createEl('img', {
@@ -56,7 +56,7 @@
                     href: contact.whatsappUrl(),
                     className: 'footer__contact-item',
                     target: '_blank',
-                    rel: 'noopener'
+                    rel: 'noopener noreferrer'
                 },
                 [
                     createSvg(18, 18, '0 0 24 24', [{ d: WHATSAPP_PATH }], { fill: 'currentColor' }),
@@ -89,7 +89,7 @@
                     href: contact.website,
                     className: 'footer__contact-item',
                     target: '_blank',
-                    rel: 'noopener'
+                    rel: 'noopener noreferrer'
                 },
                 [
                     createSvg(
