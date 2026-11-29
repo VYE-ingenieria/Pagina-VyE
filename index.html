@@ -4,15 +4,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VyE Ingeniería — Diseñamos Eficiencia | Software y Automatización</title>
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>VyE Ingeniería — Automatización Industrial, Software a Medida y Desarrollo Web</title>
     <meta name="description"
-        content="VyE Ingeniería: Software a medida, automatización y soluciones tecnológicas que optimizan tu operación, reducen errores y generan resultados reales en tu negocio.">
+        content="VyE Ingeniería: Automatización industrial con PLC y HMI, diseño mecatrónico CAD, desarrollo de software a medida y plataformas web corporativas por cotización de proyecto.">
     <meta name="keywords"
-        content="software empresarial, automatización, ingeniería, optimización, México, desarrollo web, sistemas a medida">
+        content="automatización industrial, PLC Siemens, HMI Delta, diseño CAD SolidWorks, software a medida, desarrollo web corporativo, México">
     <meta name="author" content="VyE Ingeniería">
-    <meta property="og:title" content="VyE Ingeniería — Diseñamos Eficiencia">
+    <meta property="og:title" content="VyE Ingeniería — Automatización Industrial y Software Corporativo">
     <meta property="og:description"
-        content="Desarrollamos software, automatización y soluciones tecnológicas que optimizan tu operación.">
+        content="Firma de ingeniería mecatrónica y desarrollo de software a la medida para industria y empresas.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.vyeingenieria.com">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,7 +23,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=2.0.0">
+    <link rel="stylesheet" href="style.css?v=2.1.2">
     <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
@@ -39,16 +42,15 @@
         </div>
     </div>
 
-    <!-- ===================== NAVBAR (MODULAR) ===================== -->
+    <!-- ===================== NAVBAR CORPORATIVA ===================== -->
     <nav id="navbar" class="navbar" data-component="navbar" data-page="home"></nav>
 
-    <!-- ===================== HERO ===================== -->
+    <!-- ===================== HERO CORPORATIVO ===================== -->
     <section id="hero" class="hero">
         <div class="hero__content">
             <div class="hero__grid">
-                <!-- Columna Izquierda: Propuesta de valor para Dueños y Directivos -->
                 <div class="hero__text-col">
-                    
+                    <span class="sec-head-mono">INGENIERÍA MECATRÓNICA · AUTOMATIZACIÓN · SOFTWARE</span>
                     <h1 class="hero__title">
                         <span class="hero__title-line hero__title-line--accent"><span
                                 class="hero__marker-word">DISEÑAMOS</span> <span
@@ -56,53 +58,50 @@
                     </h1>
                     <div class="hero__brand-phrase" data-reveal>
                         <p class="hero__brand-phrase-text">
-                            Porque un negocio no crece con más trabajo.<br>
-                            Crece con <span class="text-gold">mejores decisiones.</span>
+                            Automatización industrial, desarrollo de software a medida y plataformas web.<br>
+                            Cada proyecto se diseña y cotiza <span class="text-gold">según tu operación real.</span>
                         </p>
                     </div>
 
                     <div class="hero__actions">
-                        <a href="https://wa.me/527718429946?text=Hola%2C%20me%20gustar%C3%ADa%20solicitar%20un%20diagn%C3%B3stico%20de%20eficiencia%20para%20mi%20empresa." class="btn btn--primary" id="heroCta1" target="_blank" rel="noopener">
-                            Solicitar diagnóstico gratis
+                        <a href="contacto.html" class="btn btn--primary" id="heroCta1">
+                            Solicitar cotización
                         </a>
-                        <a href="#portafolio" class="btn btn--outline" id="heroCta2">
-                            Ver proyectos reales
+                        <a href="portafolio.html" class="btn btn--outline" id="heroCta2">
+                            Explorar portafolio
                             <span class="btn__arrow">→</span>
                         </a>
                     </div>
                 </div>
 
-                <!-- Columna Derecha: Showcase Interactivo de Producto Real -->
+                <!-- Showcase Interactivo de Proyectos Reales -->
                 <div class="hero__visual-col" data-reveal>
-                    <div class="hero-showcase" id="heroShowcase" role="region" aria-label="Demostración interactiva de especialidades VyE">
-                        <!-- Header técnico minimalista estilo hardware/monitor -->
+                    <div class="hero-showcase" id="heroShowcase" role="region" aria-label="Especialidades reales de VyE Ingeniería">
                         <div class="hero-showcase__header">
                             <div class="hero-showcase__dots" aria-hidden="true">
                                 <span></span><span></span><span></span>
                             </div>
-                            <span class="hero-showcase__tag" id="heroShowcaseTag">01 · PÁGINAS WEB &amp; E-COMMERCE</span>
+                            <span class="hero-showcase__tag" id="heroShowcaseTag">01 · AUTOMATIZACIÓN &amp; CONTROL PLC</span>
                         </div>
 
-                        <!-- Visor de diapositivas con crossfade limpio -->
                         <div class="hero-showcase__viewport">
-                            <div class="hero-showcase__slide active" data-index="0" data-label="01 · PÁGINAS WEB &amp; E-COMMERCE">
-                                <img src="assets/showcase_plataforma_web.jpg" alt="Páginas Web y Plataformas Digitales de Alta Conversión" class="hero-showcase__img" loading="eager">
+                            <div class="hero-showcase__slide active" data-index="0" data-label="01 · AUTOMATIZACIÓN &amp; CONTROL PLC">
+                                <img src="assets/portfolio/auto_0.jpg" alt="Banda transportadora automatizada con sensores y neumática" class="hero-showcase__img hero-showcase__img--center" loading="eager">
                             </div>
-                            <div class="hero-showcase__slide" data-index="1" data-label="02 · SOFTWARE A LA MEDIDA &amp; ERP">
-                                <img src="assets/showcase_software_erp.jpg" alt="Software de Gestión Empresarial y ERP a la Medida" class="hero-showcase__img" loading="lazy">
+                            <div class="hero-showcase__slide" data-index="1" data-label="02 · DISEÑO CAD &amp; PROTOTIPADO 3D">
+                                <img src="assets/portfolio/diseno_0.jpg" alt="Prototipo físico de estator BLDC bobinado en cobre" class="hero-showcase__img hero-showcase__img--center" loading="lazy">
                             </div>
-                            <div class="hero-showcase__slide" data-index="2" data-label="03 · PUNTO DE VENTA (POS) &amp; STOCK">
-                                <img src="assets/showcase_inventario_wms.jpg" alt="Control de Inventario, Puntos de Venta y Almacén" class="hero-showcase__img" loading="lazy">
+                            <div class="hero-showcase__slide" data-index="2" data-label="03 · SOFTWARE A LA MEDIDA &amp; ERP">
+                                <img src="assets/portfolio/nissan_1.png" alt="Dashboard real del ERP Nissan Universidad" class="hero-showcase__img" loading="lazy">
                             </div>
-                            <div class="hero-showcase__slide" data-index="3" data-label="04 · AUTOMATIZACIÓN &amp; MECATRÓNICA IPN">
-                                <img src="assets/showcase_automatizacion.jpg" alt="Automatización de Procesos y Mecatrónica IPN" class="hero-showcase__img" loading="lazy">
+                            <div class="hero-showcase__slide" data-index="3" data-label="04 · PLATAFORMAS WEB CORPORATIVAS">
+                                <img src="assets/portfolio/contable_3.jpg" alt="Plataforma web de control operativo y gestión REPSE" class="hero-showcase__img" loading="lazy">
                             </div>
-                            <div class="hero-showcase__slide" data-index="4" data-label="05 · PLATAFORMAS CLOUD &amp; SAAS">
-                                <img src="assets/showcase_sge_educore.jpg" alt="Plataformas Cloud y Sistemas de Gestión Especializada" class="hero-showcase__img" loading="lazy">
+                            <div class="hero-showcase__slide" data-index="4" data-label="05 · SOLUCIONES POS &amp; CONTROL DE STOCK">
+                                <img src="assets/portfolio/pos_0.jpg" alt="Sistema Punto de Venta y control de inventarios" class="hero-showcase__img" loading="lazy">
                             </div>
                         </div>
 
-                        <!-- Barrita inferior de progreso en tiempo real (4.5s) -->
                         <div class="hero-showcase__progress" aria-hidden="true">
                             <div class="hero-showcase__progress-fill" id="heroProgressFill"></div>
                         </div>
@@ -112,564 +111,229 @@
         </div>
     </section>
 
-    <!-- ===================== CAPACIDADES INTERACTIVAS (TABS SHOWCASE) ===================== -->
-    <nav class="capabilities-bar" aria-label="Especialidades interactivas de VyE Ingeniería">
+    <!-- ===================== BARRA DE ESPECIALIDADES ===================== -->
+    <nav class="capabilities-bar" aria-label="Especialidades de VyE Ingeniería">
         <div class="capabilities-bar__container" id="capabilitiesTabs" role="tablist">
             <button type="button" class="capabilities-tab active" data-slide="0" role="tab" aria-selected="true">
                 <span class="capabilities-tab__num">01</span>
-                <span class="capabilities-tab__label">Páginas Web</span>
+                <span class="capabilities-tab__label">Automatización Industrial</span>
             </button>
             <button type="button" class="capabilities-tab" data-slide="1" role="tab" aria-selected="false">
                 <span class="capabilities-tab__num">02</span>
-                <span class="capabilities-tab__label">Software &amp; ERP</span>
+                <span class="capabilities-tab__label">Diseño CAD &amp; 3D</span>
             </button>
             <button type="button" class="capabilities-tab" data-slide="2" role="tab" aria-selected="false">
                 <span class="capabilities-tab__num">03</span>
-                <span class="capabilities-tab__label">Punto de Venta &amp; Stock</span>
+                <span class="capabilities-tab__label">Software &amp; ERP</span>
             </button>
             <button type="button" class="capabilities-tab" data-slide="3" role="tab" aria-selected="false">
                 <span class="capabilities-tab__num">04</span>
-                <span class="capabilities-tab__label">Automatización IPN</span>
+                <span class="capabilities-tab__label">Desarrollo Web</span>
             </button>
             <button type="button" class="capabilities-tab" data-slide="4" role="tab" aria-selected="false">
                 <span class="capabilities-tab__num">05</span>
-                <span class="capabilities-tab__label">Plataformas Cloud</span>
+                <span class="capabilities-tab__label">Punto de Venta</span>
             </button>
         </div>
     </nav>
 
-    <!-- ===================== EL RETO / LA REALIDAD ===================== -->
-    <section id="reto" class="section section--reto">
+    <!-- ===================== ÁREAS DE INGENIERÍA (RESUMEN EJECUTIVO) ===================== -->
+    <section class="section section--pillars">
         <div class="section__container">
             <div class="sec-head" data-reveal>
                 <div>
-                    <span class="sec-head-mono">EL RETO</span>
-                    <h2 class="section__title">¿Tu negocio depende <span class="text-gold">demasiado de ti?</span></h2>
+                    <span class="sec-head-mono">DIVISIONES PRINCIPALES</span>
+                    <h2 class="section__title">Ingeniería de planta y <span class="text-gold">desarrollo a medida.</span></h2>
                 </div>
-                <p class="section__subtitle">Muchos negocios crecen, pero su operación se vuelve cada vez más desordenada y compleja.</p>
+                <p class="section__subtitle">Ejecutamos proyectos de ingeniería electromecánica y software corporativo bajo alcance técnico y cotización a la medida.</p>
             </div>
 
-            <div class="reto-grid" data-reveal>
-                <!-- Columna 1: Operar como antes (Hoy) -->
-                <div class="reto-col reto-col--bad">
-                    <div class="reto-col__header">
-                        <h3>Operar como antes</h3>
-                        <span class="reto-col__badge reto-col__badge--bad">Hoy</span>
-                    </div>
-                    <p class="reto-col__sub">El costo invisible de los procesos manuales y hojas sueltas:</p>
-                    <ul class="reto-list">
-                        <li>
-                            <span class="reto-list__icon reto-list__icon--bad">
-                                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                            </span>
-                            <div><strong>Registros en libretas y Excel desincronizados:</strong> Datos duplicados entre áreas que nadie encuentra cuando se necesitan.</div>
-                        </li>
-                        <li>
-                            <span class="reto-list__icon reto-list__icon--bad">
-                                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                            </span>
-                            <div><strong>Horas perdidas del equipo armando reportes:</strong> Copiando información a mano cada semana en vez de atender clientes o vender.</div>
-                        </li>
-                        <li>
-                            <span class="reto-list__icon reto-list__icon--bad">
-                                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                            </span>
-                            <div><strong>Errores de captura que cuestan dinero:</strong> Se descubren tarde, cuando el descuadre de inventario o la queja ya ocurrieron.</div>
-                        </li>
-                        <li>
-                            <span class="reto-list__icon reto-list__icon--bad">
-                                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                            </span>
-                            <div><strong>Cuellos de botella invisibles:</strong> Nadie sabe con certeza en qué etapa está atorado un pedido, contrato o entrega de vehículo.</div>
-                        </li>
-                        <li>
-                            <span class="reto-list__icon reto-list__icon--bad">
-                                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                            </span>
-                            <div><strong>Dependencia total de personas clave:</strong> Si el dueño o el encargado no están presentes, la operación se frena o comete fallas.</div>
-                        </li>
+            <div class="corp-pillars" data-reveal>
+                <article class="corp-pillar">
+                    <span class="corp-pillar__num">01 · AUTOMATIZACIÓN &amp; CAD</span>
+                    <h3 class="corp-pillar__title">Automatización Industrial y Diseño Mecatrónico</h3>
+                    <p class="corp-pillar__desc">Integración de tableros eléctricos, control lógico programable, neumática y modelado mecánico para entornos productivos.</p>
+                    <ul class="corp-pillar__list">
+                        <li>PLC Siemens S7-1200 y pantallas HMI Delta IP-66</li>
+                        <li>Reingeniería de tableros, sensores 24 VCD y bandas</li>
+                        <li>Modelado SolidWorks, planos A1 y prototipado 3D</li>
                     </ul>
-                    <p class="reto-col__note">Seguir operando así frena la capacidad de escalar y desgasta a tu equipo clave.</p>
-                </div>
+                    <a href="servicios.html#automatizacion" class="corp-pillar__link">Ver alcance técnico →</a>
+                </article>
 
-                <!-- Columna 2: Operar con VyE -->
-                <div class="reto-col reto-col--good">
-                    <div class="reto-col__header">
-                        <h3>Operar con un sistema VyE</h3>
-                        <span class="reto-col__badge reto-col__badge--good">Con VyE</span>
-                    </div>
-                    <p class="reto-col__sub">Control centralizado, decisiones rápidas y operación blindada:</p>
-                    <ul class="reto-list">
-                        <li>
-                            <span class="reto-list__icon reto-list__icon--good">
-                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                            </span>
-                            <div><strong>Toda tu operación en una sola fuente de verdad:</strong> Inventario, ventas, contratos y clientes en un solo sistema en la nube.</div>
-                        </li>
-                        <li>
-                            <span class="reto-list__icon reto-list__icon--good">
-                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                            </span>
-                            <div><strong>Reportes, métricas y alertas automáticas:</strong> Se generan solos y llegan a tu WhatsApp o correo en tiempo real.</div>
-                        </li>
-                        <li>
-                            <span class="reto-list__icon reto-list__icon--good">
-                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                            </span>
-                            <div><strong>Validaciones y permisos por rol:</strong> El sistema previene el error humano antes de que ocurra y blinda la información sensible.</div>
-                        </li>
-                        <li>
-                            <span class="reto-list__icon reto-list__icon--good">
-                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                            </span>
-                            <div><strong>Trazabilidad total de inicio a fin:</strong> Tableros visuales que señalan cuellos de botella y tiempos de respuesta (SLA).</div>
-                        </li>
-                        <li>
-                            <span class="reto-list__icon reto-list__icon--good">
-                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                            </span>
-                            <div><strong>Control y tranquilidad para el dueño:</strong> Tu negocio opera ordenado, rinde cuentas y crece sin depender de que estés ahí todo el día.</div>
-                        </li>
+                <article class="corp-pillar">
+                    <span class="corp-pillar__num">02 · SOFTWARE EMPRESARIAL</span>
+                    <h3 class="corp-pillar__title">Software a la Medida y Sistemas ERP</h3>
+                    <p class="corp-pillar__desc">Arquitecturas de software diseñadas para procesos internos complejos, trazabilidad operativa y control multiusuario.</p>
+                    <ul class="corp-pillar__list">
+                        <li>Sistemas ERP con reglas de negocio y SLA en vivo</li>
+                        <li>Control documental, contratos, REPSE y reportes</li>
+                        <li>Bases de datos robustas y roles por departamento</li>
                     </ul>
-                    <p class="reto-col__note">El software y la automatización se diseñan para tu flujo real, eliminando el caos desde la raíz.</p>
-                </div>
+                    <a href="servicios.html#software" class="corp-pillar__link">Ver alcance técnico →</a>
+                </article>
+
+                <article class="corp-pillar">
+                    <span class="corp-pillar__num">03 · PLATAFORMAS WEB</span>
+                    <h3 class="corp-pillar__title">Desarrollo Web Corporativo</h3>
+                    <p class="corp-pillar__desc">Sitios institucionales, portales operativos y aplicaciones web rápidas, seguras y alineadas a la identidad de tu empresa.</p>
+                    <ul class="corp-pillar__list">
+                        <li>Web corporativa y portales B2B de alto rendimiento</li>
+                        <li>Arquitectura limpia sin plantillas genéricas</li>
+                        <li>Seguridad web, encabezados estrictos y SEO técnico</li>
+                    </ul>
+                    <a href="servicios.html#web" class="corp-pillar__link">Ver alcance técnico →</a>
+                </article>
             </div>
 
-            <!-- Punchline contundente al pie del reto -->
-            <div class="reto-punchline" data-reveal>
-                <p>Seguir operando como antes también cuesta.</p>
+            <div class="saas-note-bar" data-reveal>
+                <p class="saas-note-bar__text">
+                    <strong>Soluciones SaaS con licenciamiento:</strong> además de proyectos a medida, contamos con sistemas listos para implementar bajo licencia.
+                </p>
+                <div class="saas-note-bar__links">
+                    <a href="pos.html" class="saas-note-bar__link">Punto de Venta (POS SaaS) →</a>
+                    <a href="indexSGE.html" class="saas-note-bar__link">EduCore (SGE) →</a>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- ===================== SERVICIOS ===================== -->
-    <section id="servicios" class="section section--servicios">
+    <!-- ===================== PROYECTOS REPRESENTATIVOS ===================== -->
+    <section class="section section--corp-preview">
         <div class="section__container">
             <div class="sec-head" data-reveal>
                 <div>
-                    <span class="sec-head-mono">LO QUE HACEMOS</span>
-                    <h2 class="section__title">Cuatro servicios. <span class="text-gold">Cero relleno.</span></h2>
+                    <span class="sec-head-mono">CASOS REALES</span>
+                    <h2 class="section__title">Evidencia en planta, <span class="text-gold">CAD y producción.</span></h2>
                 </div>
-                <p class="section__subtitle">Soluciones para problemas reales: tiempo perdido, errores manuales y datos que nadie encuentra cuando los necesitan.</p>
+                <p class="section__subtitle">Una muestra de nuestros trabajos recientes en automatización industrial, diseño electromecánico y software empresarial.</p>
             </div>
 
-            <div class="svc">
-                <!-- 01 Software a medida -->
-                <article class="svc-row" data-reveal>
-                    <span class="svc-num">01</span>
-                    <div class="svc-title-wrap">
-                        <h3><small>ERP &amp; Operación</small>Software a medida</h3>
-                    </div>
-                    <div class="svc-body">
-                        <p>Un sistema hecho para cómo trabaja tu empresa: ventas, clientes, inventario y operación en un solo lugar, en vez de cinco herramientas desconectadas.</p>
-                        <ul>
-                            <li>Control de ventas, clientes e inventario centralizado</li>
-                            <li>Reportes y métricas de rendimiento en tiempo real</li>
-                            <li>Usuarios y permisos por rol para todo tu equipo</li>
-                        </ul>
-                        <p class="svc-ex">Un negocio que llevaba proyectos y contratos en hojas sueltas hoy lo controla todo en un solo sistema.</p>
-                        <div class="svc-sublink">
-                            <span>¿Buscas gestión escolar? Conoce nuestra plataforma <a href="indexSGE.html">EduCore (SGE) →</a></span>
-                        </div>
-                    </div>
-                    <a class="svc-go" href="https://wa.me/527718429946?text=Hola%20VyE%2C%20me%20interesa%20un%20software%20a%20medida%20para%20mi%20negocio." target="_blank" rel="noopener" aria-label="Pedir software a medida por WhatsApp">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                    </a>
-                </article>
-
-                <!-- 02 Automatización para negocios -->
-                <article class="svc-row" data-reveal>
-                    <span class="svc-num">02</span>
-                    <div class="svc-title-wrap">
-                        <h3><small>Optimización de Procesos</small>Automatización para negocios</h3>
-                    </div>
-                    <div class="svc-body">
-                        <p>Quitamos las tareas repetitivas que le roban horas a tu equipo: el sistema las hace solo, rápido y sin errores de captura humana.</p>
-                        <ul>
-                            <li>Automatización de tareas repetitivas y flujos de trabajo</li>
-                            <li>Digitalización y estructuración de procesos manuales</li>
-                            <li>Notificaciones y alertas automáticas por WhatsApp o correo</li>
-                        </ul>
-                        <p class="svc-ex">Un negocio que tardaba horas en reportes y avisos hoy los genera y los envía solo.</p>
-                    </div>
-                    <a class="svc-go" href="https://wa.me/527718429946?text=Hola%20VyE%2C%20quiero%20automatizar%20procesos%20de%20mi%20negocio." target="_blank" rel="noopener" aria-label="Pedir automatización para negocios por WhatsApp">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                    </a>
-                </article>
-
-                <!-- 03 Automatización industrial (Mecatrónica IPN) -->
-                <article class="svc-row" data-reveal>
-                    <span class="svc-num">03</span>
-                    <div class="svc-title-wrap">
-                        <h3><small>Mecatrónica IPN</small>Automatización industrial</h3>
-                    </div>
-                    <div class="svc-body">
-                        <p>Sensores, monitoreo y control de procesos, desarrollados por ingenieros mecatrónicos que entienden a fondo tanto el hardware como el software.</p>
-                        <ul>
-                            <li>Sensores y monitoreo IoT de variables en tiempo real</li>
-                            <li>Tableros de control y KPIs operativos de producción</li>
-                            <li>Integración de hardware, PLC y software a medida</li>
-                        </ul>
-                        <p class="svc-ex">Un proceso que solo se revisaba cuando fallaba hoy se monitorea en un tablero antes de que se detenga.</p>
-                    </div>
-                    <a class="svc-go" href="https://wa.me/527718429946?text=Hola%20VyE%2C%20me%20interesa%20automatizaci%C3%B3n%20industrial%20y%20sensores." target="_blank" rel="noopener" aria-label="Pedir automatización industrial por WhatsApp">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                    </a>
-                </article>
-
-                <!-- 04 Desarrollo web -->
-                <article class="svc-row" data-reveal>
-                    <span class="svc-num">04</span>
-                    <div class="svc-title-wrap">
-                        <h3><small>Web Corporativa</small>Desarrollo web</h3>
-                    </div>
-                    <div class="svc-body">
-                        <p>Páginas y plataformas rápidas, claras y modernas, optimizadas para verse impecables en celular y convertir visitas en clientes reales.</p>
-                        <ul>
-                            <li>Páginas web corporativas, portales y catálogos interactivos</li>
-                            <li>Plataformas y herramientas web especializadas</li>
-                            <li>Formularios inteligentes y contacto directo en un clic a WhatsApp</li>
-                        </ul>
-                        <p class="svc-ex">Una empresa con una página que nadie entendía hoy recibe solicitudes y cotizaciones en un clic.</p>
-                    </div>
-                    <a class="svc-go" href="https://wa.me/527718429946?text=Hola%20VyE%2C%20quiero%20una%20p%C3%A1gina%20web%20para%20mi%20empresa." target="_blank" rel="noopener" aria-label="Pedir desarrollo web por WhatsApp">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                    </a>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===================== PORTAFOLIO ===================== -->
-    <section id="portafolio" class="section section--portafolio">
-        <div class="section__container">
-            <div class="sec-head" data-reveal>
-                <div>
-                    <span class="sec-head-mono">PORTAFOLIO</span>
-                    <h2 class="section__title">Así se ven <span class="text-gold">nuestras soluciones.</span></h2>
-                </div>
-                <p class="section__subtitle">Proyectos reales, sistemas y automatizaciones diseñadas para optimizar la operación de cada empresa.</p>
-            </div>
-
-            <!-- GRID DE 3 SISTEMAS REALES ENTREGADOS -->
             <div class="proj-grid" data-reveal>
-                <!-- Card 1: Control Operativo y Contable -->
-                <article class="proj-card" data-proj="contable">
+                <article class="proj-card" data-proj="automatizacion" tabindex="0" role="button" aria-label="Ver 5 evidencias de Automatización Industrial, PLC y HMI">
                     <div class="proj-card__main">
-                        <div class="proj-card__cover">
-                            <img src="assets/portfolio/contable_0.jpg" alt="Pantalla de gestión de proyectos de la plataforma Control Operativo y Contable" loading="lazy">
+                        <div class="proj-card__cover proj-card__cover--center">
+                            <img src="assets/portfolio/auto_0.jpg" alt="Banda transportadora automatizada con sensores 24V y sistema neumático" loading="lazy">
                         </div>
                         <div class="proj-card__body">
-                            <span class="proj-card__pill">Finanzas &amp; Operación</span>
-                            <h4 class="proj-card__title">Control Operativo y Contable</h4>
-                            <p class="proj-card__desc">
-                                Gestión integral de proyectos, contratos con control de vigencia y montos, módulo REPSE y reportes para dirección.
-                            </p>
+                            <span class="proj-card__pill">PLC · HMI · Neumática</span>
+                            <h3 class="proj-card__title">Automatización Industrial, PLC y HMI</h3>
+                            <p class="proj-card__desc">Tableros con PLC Siemens S7-1200, HMI Delta DOP-107BV en gabinete IP-66 y bandas clasificadoras.</p>
                         </div>
                     </div>
                     <div class="proj-card__footer">
                         <div class="proj-card__author">
                             <img class="proj-card__avatar" src="assets/Isotipo Vye.png" alt="VyE">
-                            <span class="proj-card__author-name">Plataforma Web</span>
+                            <span class="proj-card__author-name">Mecatrónica IPN</span>
                         </div>
-                        <span class="proj-card__date">Ver 5 pantallas ↗</span>
+                        <span class="proj-card__date">Ver 5 evidencias ↗</span>
                     </div>
                 </article>
 
-                <!-- Card 2: POS Billar & Bar -->
-                <article class="proj-card" data-proj="billar">
+                <article class="proj-card" data-proj="diseno" tabindex="0" role="button" aria-label="Ver 9 evidencias de Diseño Mecatrónico CAD y Motor BLDC">
                     <div class="proj-card__main">
-                        <div class="proj-card__cover">
-                            <img src="assets/portfolio/billar_0.jpg" alt="Pantalla principal del punto de venta POS Billar & Bar" loading="lazy">
+                        <div class="proj-card__cover proj-card__cover--center">
+                            <img src="assets/portfolio/diseno_0.jpg" alt="Prototipo físico de estator BLDC de 12 ranuras bobinado en cobre" loading="lazy">
                         </div>
                         <div class="proj-card__body">
-                            <span class="proj-card__pill">Punto de Venta</span>
-                            <h4 class="proj-card__title">POS Billar &amp; Bar</h4>
-                            <p class="proj-card__desc">
-                                Mesas cobradas por tiempo en tiempo real, venta en barra rápida, cortes de caja por turno e inventario con alertas.
-                            </p>
+                            <span class="proj-card__pill">SolidWorks CAD · 3D</span>
+                            <h3 class="proj-card__title">Diseño Mecatrónico &amp; Motor BLDC</h3>
+                            <p class="proj-card__desc">Planos A1 acotados de rotor y estator, cálculo de flujo magnético, impresión 3D y embobinado.</p>
                         </div>
                     </div>
                     <div class="proj-card__footer">
                         <div class="proj-card__author">
                             <img class="proj-card__avatar" src="assets/Isotipo Vye.png" alt="VyE">
-                            <span class="proj-card__author-name">Entretenimiento</span>
+                            <span class="proj-card__author-name">Diseño e Ingeniería</span>
                         </div>
-                        <span class="proj-card__date">Ver 6 pantallas ↗</span>
+                        <span class="proj-card__date">Ver 9 evidencias ↗</span>
                     </div>
                 </article>
 
-                <!-- Card 3: POS General Premium -->
-                <article class="proj-card" data-proj="pos">
+                <article class="proj-card" data-proj="nissan" tabindex="0" role="button" aria-label="Ver 7 pantallas del ERP Nissan Universidad">
                     <div class="proj-card__main">
                         <div class="proj-card__cover">
-                            <img src="assets/portfolio/pos_0.jpg" alt="Pantalla principal del punto de venta POS General Premium" loading="lazy">
+                            <img src="assets/portfolio/nissan_1.png" alt="Dashboard de ventas y SLA del ERP Nissan Universidad" loading="lazy">
                         </div>
                         <div class="proj-card__body">
-                            <span class="proj-card__pill">Comercio &amp; SAT</span>
-                            <h4 class="proj-card__title">POS General Premium</h4>
-                            <p class="proj-card__desc">
-                                Punto de venta comercial con facturación electrónica CFDI 4.0 ante el SAT, control de stock y turnos por usuario.
-                            </p>
+                            <span class="proj-card__pill">ERP · Concesionaria</span>
+                            <h3 class="proj-card__title">Nissan Universidad ERP</h3>
+                            <p class="proj-card__desc">Trazabilidad vehicular de 5 etapas, inspección fotográfica de daños y control de SLA en tiempo real.</p>
                         </div>
                     </div>
                     <div class="proj-card__footer">
                         <div class="proj-card__author">
                             <img class="proj-card__avatar" src="assets/Isotipo Vye.png" alt="VyE">
-                            <span class="proj-card__author-name">Comercio &amp; Retail</span>
+                            <span class="proj-card__author-name">Software Empresarial</span>
                         </div>
-                        <span class="proj-card__date">Ver 6 pantallas ↗</span>
+                        <span class="proj-card__date">Ver 7 pantallas ↗</span>
                     </div>
                 </article>
             </div>
 
-            <!-- SISTEMAS EN PRODUCCIÓN -->
-            <div class="portafolio-subhead" data-reveal>
-                <h3 class="portafolio-subhead__title">Sistemas que ya <span class="text-gold">trabajan todos los días.</span></h3>
-            </div>
-
-            <!-- PROYECTO INDUSTRIAL (NISSAN UNIVERSIDAD) -->
-            <div class="feat-box" data-reveal>
-                <div class="feat-box__header">
-                    <div class="feat-box__tag-wrap">
-                        <span class="feat-box__badge">NUESTRO PROYECTO MÁS GRANDE EN CURSO</span>
-                        <span class="feat-box__subtag">CONCESIONARIA AUTOMOTRIZ</span>
-                    </div>
-                    <span class="feat-box__note">Capturas de la plataforma real en operación</span>
-                </div>
-
-                <div class="feat-grid">
-                    <!-- Visor de pantalla interactivo -->
-                    <div class="feat-visual">
-                        <figure class="feat-main">
-                            <div class="feat-main__browser-bar">
-                                <div class="feat-main__browser-dots">
-                                    <span></span><span></span><span></span>
-                                </div>
-                                <span class="feat-main__browser-title">Nissan Universidad ERP · Operación &amp; Telemetría</span>
-                                <span class="feat-main__browser-zoom">Clic para ampliar ⤢</span>
-                            </div>
-                            <img id="featImg" src="assets/portfolio/nissan_1.png" alt="Dashboard de ventas y SLA del ERP Nissan Universidad" loading="lazy">
-                            <figcaption class="feat-cap">
-                                <b id="featTitle">Dashboard de ventas y SLA</b>
-                                <span id="featDesc">Regla de los 5 días: 8.8% en meta, promedio de 3.2 días. Total facturado $73.78M.</span>
-                            </figcaption>
-                        </figure>
-                        <!-- 7 Miniaturas -->
-                        <div class="thumbs" id="featThumbs" role="tablist" aria-label="Pantallas del ERP Nissan Universidad"></div>
-                    </div>
-
-                    <!-- Ficha técnica del proyecto -->
-                    <div class="feat-side">
-                        <h3 class="feat-side__title">Nissan Universidad ERP</h3>
-                        <p class="feat-side__desc">
-                            Trazabilidad y control en tiempo real.
-                        </p>
-
-                        <ul class="feat-list">
-                            <li><strong>Control de ventas y SLA:</strong> Seguimiento estricto de la regla de los 5 días con tableros en vivo.</li>
-                            <li><strong>Inspección física y daños:</strong> Registro fotográfico y mapeo visual de afectaciones por cada vista del vehículo.</li>
-                            <li><strong>Pipeline de 5 etapas:</strong> Monitoreo de almacén, mantenimiento, PDI y entrega con detección de cuellos de botella.</li>
-                            <li><strong>Gestión de usuarios y accesos:</strong> Portal seguro con roles operativos ADPC y verificación de cuentas.</li>
-                        </ul>
-
-                        <div class="feat-nums">
-                            <div class="feat-num-item">
-                                <b>$73.78 M</b>
-                                <span>Total facturado en tablero</span>
-                            </div>
-                            <div class="feat-num-item">
-                                <b>381</b>
-                                <span>Unidades en proceso</span>
-                            </div>
-                            <div class="feat-num-item">
-                                <b>202</b>
-                                <span>Unidades en agencia</span>
-                            </div>
-                            <div class="feat-num-item">
-                                <b>5 Etapas</b>
-                                <span>Pipeline almacén a entrega</span>
-                            </div>
-                        </div>
-
-                        <div class="feat-actions">
-                            <button type="button" class="btn btn--outline btn--square" id="btnFeatViewAll">
-                                Ver las 7 pantallas completas →
-                            </button>
-                        </div>
-                    </div>
-                </div>
+            <div class="corp-preview__foot" data-reveal>
+                <a href="portafolio.html" class="btn btn--outline">
+                    Ver portafolio completo (6 proyectos) →
+                </a>
             </div>
         </div>
     </section>
 
-    <!-- ===================== CÓMO TRABAJAMOS (3 PASOS MINIMAL) ===================== -->
-    <section id="proceso" class="section section--proceso">
+    <!-- ===================== RESPALDO & CIERRE CORPORATIVO ===================== -->
+    <section class="section section--corp-cta">
         <div class="section__container">
-            <div class="sec-head" data-reveal>
-                <div>
-                    <span class="sec-head-mono">CÓMO TRABAJAMOS</span>
-                    <h2 class="section__title">
-                        Tres pasos claros.<br>
-                        <span class="process-dynamic-word text-gold" id="processDynamicWord">Sin sorpresas.</span>
-                    </h2>
-                </div>
-                <p class="section__subtitle">Antes de empezar, sabes qué haremos, cómo lo haremos y cuánto costará. Acuerdos claros, sin letras pequeñas ni sorpresas.</p>
-            </div>
-
-            <div class="process-minimal-grid" id="processCardsGrid" data-reveal>
-                <!-- Paso 01 -->
-                <div class="process-minimal-card" data-phrase="Diagnóstico sin costo">
-                    <span class="process-minimal-num">01</span>
-                    <p class="process-minimal-desc">
-                        Revisamos tu operación y te decimos con honestidad técnica qué conviene automatizar y qué no.
-                    </p>
-                </div>
-
-                <!-- Paso 02 -->
-                <div class="process-minimal-card" data-phrase="Propuesta y precio cerrado">
-                    <span class="process-minimal-num">02</span>
-                    <p class="process-minimal-desc">
-                        Entregables específicos, fechas de entrega y cotización fija por contrato antes de iniciar, sin cobros sorpresa.
-                    </p>
-                </div>
-
-                <!-- Paso 03 -->
-                <div class="process-minimal-card" data-phrase="Construcción y control total">
-                    <span class="process-minimal-num">03</span>
-                    <p class="process-minimal-desc">
-                        Desarrollamos en etapas funcionales, capacitamos a tu equipo y te acompañamos con soporte técnico en producción.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===================== SOBRE VYE / NOSOTROS ===================== -->
-    <section id="nosotros" class="section section--nosotros">
-        <div class="section__container">
-            <div class="sec-head" data-reveal>
-                <div>
-                    <span class="sec-head-mono">SOBRE VYE</span>
-                    <h2 class="section__title">Nació en una fábrica. <span class="text-gold">Hoy digitaliza empresas.</span></h2>
-                </div>
-            </div>
-
             <div class="about-grid" data-reveal>
-                <!-- Historia y Enfoque -->
                 <div class="about-story">
-                    <h3 class="about-story__heading">
-                        Convertimos procesos complejos en <span class="text-gold">soluciones eficientes.</span>
-                    </h3>
+                    <span class="sec-head-mono">SOBRE VYE INGENIERÍA</span>
+                    <h2 class="about-story__heading">
+                        Ingeniería mecatrónica del IPN aplicada a <span class="text-gold">industria y empresa.</span>
+                    </h2>
                     <p class="about-story__text">
-                        VyE nació al detectar cómo los procesos manuales, la falta de información y las tareas repetitivas afectan la operación de una empresa.
+                        VyE Ingeniería nació resolviendo problemas operativos directos en planta y hoy integra automatización industrial, diseño electromecánico y desarrollo de software corporativo bajo un mismo equipo técnico.
                     </p>
-                    <p class="about-story__text">
-                        Hoy desarrollamos software y soluciones de automatización a medida para ayudar a negocios a trabajar con más orden, control y eficiencia.
-                    </p>
-
                     <div class="about-story__cta">
-                        <a href="nosotros.html" class="btn btn--outline btn--square" id="btnAcercaDeNosotros">
-                            Conoce nuestra historia y equipo →
+                        <a href="nosotros.html" class="btn btn--outline btn--square">
+                            Conoce al equipo y trayectoria →
                         </a>
                     </div>
                 </div>
 
-                <!-- Fundadores en módulo limpio minimalista -->
                 <div class="founders-col">
                     <div class="founders-card">
                         <span class="founders-card__cred">IPN · INGENIERÍA MECATRÓNICA</span>
-
-                        <!-- Fila Víctor Villafaña -->
                         <div class="founder-entry">
                             <div class="founder-entry__avatar">
-                                <img src="assets/victor_villafana.jpg" alt="Víctor Villafaña" class="founder-entry__avatar-img">
+                                <img src="assets/equipo/victor_villafana.jpg" alt="Víctor Villafaña" class="founder-entry__avatar-img">
                             </div>
                             <div class="founder-entry__content">
-                                <h4 class="founder-entry__name">Víctor Villafaña</h4>
+                                <h3 class="founder-entry__name">Víctor Villafaña</h3>
                                 <span class="founder-entry__role">COFUNDADOR</span>
-                                <p class="founder-entry__focus">Software empresarial, bases de datos y sistemas ERP.</p>
+                                <p class="founder-entry__focus">Ingeniería en campo, automatización industrial, arquitectura de software y sistemas ERP.</p>
                             </div>
                         </div>
-
                         <div class="founders-card__divider" aria-hidden="true"></div>
-
-                        <!-- Fila Edgar Cortés -->
                         <div class="founder-entry">
                             <div class="founder-entry__avatar" aria-hidden="true">E</div>
                             <div class="founder-entry__content">
-                                <h4 class="founder-entry__name">Edgar Cortés</h4>
+                                <h3 class="founder-entry__name">Edgar Cortés</h3>
                                 <span class="founder-entry__role">COFUNDADOR</span>
-                                <p class="founder-entry__focus">Automatización, control y desarrollo web.</p>
+                                <p class="founder-entry__focus">Automatización, control operativo y desarrollo web corporativo.</p>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
 
-    <!-- ===================== CONTACTO (DIAGNÓSTICO GRATIS) ===================== -->
-    <section id="contacto" class="section section--contacto">
-        <div class="section__container">
-            <div class="contact-grid">
-                <!-- Columna Izquierda: Mensaje y Canales Directos -->
-                <div class="contact-info" data-reveal>
-                    <span class="sec-head-mono">CONTACTO</span>
-                    <h2 class="contact-title">Cuéntanos qué te está <span class="text-gold">quitando tiempo</span></h2>
-                    <div class="contact-desc">
-                        <p class="contact-lead">¿Dónde estás perdiendo dinero? Cuéntanos qué está frenando tu negocio.</p>
-                        <p class="contact-sub">Analizamos tu caso y te decimos con honestidad técnica la ruta para recuperar el control.</p>
-                    </div>
-
-                    <div class="contact-direct">
-                        <span class="contact-direct__label">O contáctanos directamente:</span>
-                        <div class="contact-direct__links">
-                            <a href="https://wa.me/527718429946?text=Hola%20VyE%2C%20quiero%20un%20diagn%C3%B3stico%20gratis%20para%20mi%20negocio." target="_blank" rel="noopener" class="contact-direct-btn">
-                                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-                                <span>WhatsApp directo: 771 842 9946</span>
-                            </a>
-                            <a href="mailto:contacto@vyeingenieria.com" class="contact-direct-btn">
-                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg>
-                                <span>contacto@vyeingenieria.com</span>
-                            </a>
-                        </div>
-                    </div>
+            <div class="corp-cta-box" style="margin-top: 2.8rem;" data-reveal>
+                <div>
+                    <h2 class="corp-cta-box__title">¿Evaluamos el alcance técnico de tu proyecto?</h2>
+                    <p class="corp-cta-box__desc">
+                        Trabajamos mediante levantamiento de requerimientos y cotización formal por proyecto en automatización, diseño CAD, software a medida y desarrollo web.
+                    </p>
                 </div>
-
-                <!-- Columna Derecha: Formulario Estilo Aceternity -->
-                <div class="contact-card-wrap" data-reveal>
-                    <div class="contact-form__header">
-                        <img src="assets/Isotipo_Vye_blanco.png" alt="VyE" class="contact-form__logo" width="34" height="39">
-                        <h3 class="contact-form__title">Diagnóstico directo</h3>
-                        <p class="contact-form__sub">
-                            Estamos listos para analizar tu operación. También puedes escribirnos a <a href="mailto:contacto@vyeingenieria.com">contacto@vyeingenieria.com</a>.
-                        </p>
-                    </div>
-
-                    <form id="contactForm" class="contact-form">
-                        <div class="form-group">
-                            <label for="c-nombre">Nombre</label>
-                            <input type="text" id="c-nombre" name="nombre" autocomplete="name" placeholder="Tu nombre o cargo">
-                        </div>
-
-                        <div class="form-group">
-                            <label for="c-empresa">Empresa o WhatsApp</label>
-                            <input type="text" id="c-empresa" name="empresa" autocomplete="organization" placeholder="Nombre de tu negocio o teléfono">
-                        </div>
-
-                        <div class="form-group">
-                            <label for="c-mensaje">¿Qué necesitas resolver?</label>
-                            <textarea id="c-mensaje" name="mensaje" placeholder="Describe brevemente el proceso o problema que te quita tiempo..." rows="4"></textarea>
-                        </div>
-
-                        <button type="submit" class="contact-submit-btn" id="contactSubmitBtn">
-                            Enviar por WhatsApp →
-                        </button>
-                        <p class="contact-form-note">
-                            Al enviar se abrirá WhatsApp con tu mensaje listo para que lo revises antes de enviarlo.
-                        </p>
-                    </form>
+                <div class="corp-cta-box__actions">
+                    <a href="contacto.html" class="btn btn--primary">Solicitar cotización</a>
+                    <a href="servicios.html" class="btn btn--outline">Ver servicios</a>
                 </div>
             </div>
         </div>
@@ -685,18 +349,18 @@
                 <span class="lb-cat mono" id="lbCat"></span>
                 <b class="lb-title" id="lbTitle"></b>
             </div>
-            <button class="lb-x" id="lbClose" aria-label="Cerrar galería">✕</button>
+            <button type="button" class="lb-x" id="lbClose" aria-label="Cerrar galería">✕</button>
         </div>
         <div class="lb-stage">
-            <button class="lb-nav lb-prev" id="lbPrev" aria-label="Pantalla anterior">‹</button>
+            <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Pantalla anterior">‹</button>
             <figure class="lb-figure">
-                <img id="lbImg" src="assets/portfolio/nissan_1.png" alt="Pantalla de sistema VyE" />
+                <img id="lbImg" src="assets/portfolio/auto_0.jpg" alt="Evidencia de proyecto VyE" />
                 <figcaption class="lb-caption">
                     <b id="lbCapT"></b>
                     <p id="lbCapD"></p>
                 </figcaption>
             </figure>
-            <button class="lb-nav lb-next" id="lbNext" aria-label="Siguiente pantalla">›</button>
+            <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Siguiente pantalla">›</button>
         </div>
         <div class="lb-count" id="lbCount"></div>
     </div>
@@ -704,22 +368,20 @@
     <!-- WhatsApp floating button (modular) -->
     <div data-component="whatsapp"></div>
 
-    <script defer src="js/core/config.js?v=2.0.0"></script>
-    <script defer src="js/core/dom.js?v=2.0.0"></script>
-    <script defer src="js/core/cookies.js?v=2.0.0"></script>
-    <script defer src="js/data/portfolio.js?v=2.0.0"></script>
-    <script defer src="js/components/preloader.js?v=2.0.0"></script>
-    <script defer src="js/components/navbar.js?v=2.0.0"></script>
-    <script defer src="js/components/footer.js?v=2.0.0"></script>
-    <script defer src="js/components/whatsapp.js?v=2.0.0"></script>
-    <script defer src="js/components/cookie-banner.js?v=2.0.0"></script>
-    <script defer src="js/modules/reveal.js?v=2.0.0"></script>
-    <script defer src="js/modules/hero-ink.js?v=2.0.0"></script>
-    <script defer src="js/modules/hero-showcase.js?v=2.0.0"></script>
-    <script defer src="js/modules/portfolio.js?v=2.0.0"></script>
-    <script defer src="js/modules/process.js?v=2.0.0"></script>
-    <script defer src="js/modules/contact.js?v=2.0.0"></script>
-    <script defer src="js/main.js?v=2.0.0"></script>
+    <script defer src="js/core/config.js?v=2.1.2"></script>
+    <script defer src="js/core/dom.js?v=2.1.2"></script>
+    <script defer src="js/core/cookies.js?v=2.1.2"></script>
+    <script defer src="js/data/portfolio.js?v=2.1.2"></script>
+    <script defer src="js/components/preloader.js?v=2.1.2"></script>
+    <script defer src="js/components/navbar.js?v=2.1.2"></script>
+    <script defer src="js/components/footer.js?v=2.1.2"></script>
+    <script defer src="js/components/whatsapp.js?v=2.1.2"></script>
+    <script defer src="js/components/cookie-banner.js?v=2.1.2"></script>
+    <script defer src="js/modules/reveal.js?v=2.1.2"></script>
+    <script defer src="js/modules/hero-ink.js?v=2.1.2"></script>
+    <script defer src="js/modules/hero-showcase.js?v=2.1.2"></script>
+    <script defer src="js/modules/portfolio.js?v=2.1.2"></script>
+    <script defer src="js/main.js?v=2.1.2"></script>
 </body>
 
 </html>

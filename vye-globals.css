@@ -3,11 +3,11 @@
    Base compartida entre todas las páginas (corporativas y producto)
    ================================================================ */
 
-@import url('./css/tokens.css');
-@import url('./css/base.css');
-@import url('./css/components/buttons.css');
-@import url('./css/components/preloader.css');
-@import url('./css/components/navbar.css');
-@import url('./css/components/footer.css');
-@import url('./css/components/floating.css');
-@import url('./css/components/cookies.css');
+@import url('./css/tokens.css?v=2.1.2');
+@import url('./css/base.css?v=2.1.2');
+@import url('./css/components/buttons.css?v=2.1.2');
+@import url('./css/components/preloader.css?v=2.1.2');
+@import url('./css/components/navbar.css?v=2.1.2');
+@import url('./css/components/footer.css?v=2.1.2');
+@import url('./css/components/floating.css?v=2.1.2');
+@import url('./css/components/cookies.css?v=2.1.2');

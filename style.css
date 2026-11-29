@@ -3,14 +3,15 @@
    Arquitectura CSS modular y escalable
    ================================================================ */
 
-@import url('./vye-globals.css');
-@import url('./css/components/lightbox.css');
-@import url('./css/sections/hero.css');
-@import url('./css/sections/reto.css');
-@import url('./css/sections/servicios.css');
-@import url('./css/sections/portafolio.css');
-@import url('./css/sections/proceso.css');
-@import url('./css/sections/nosotros-home.css');
-@import url('./css/sections/contacto.css');
-@import url('./css/pages/nosotros.css');
-@import url('./css/pages/legal.css');
+@import url('./vye-globals.css?v=2.1.2');
+@import url('./css/components/lightbox.css?v=2.1.2');
+@import url('./css/sections/hero.css?v=2.1.2');
+@import url('./css/sections/reto.css?v=2.1.2');
+@import url('./css/sections/servicios.css?v=2.1.2');
+@import url('./css/sections/portafolio.css?v=2.1.2');
+@import url('./css/sections/proceso.css?v=2.1.2');
+@import url('./css/sections/nosotros-home.css?v=2.1.2');
+@import url('./css/sections/contacto.css?v=2.1.2');
+@import url('./css/pages/nosotros.css?v=2.1.2');
+@import url('./css/pages/legal.css?v=2.1.2');
+@import url('./css/pages/corporativo.css?v=2.1.2');

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Portafolio de Proyectos — VyE Ingeniería</title>
+    <meta name="description"
+        content="Portafolio de proyectos reales de VyE Ingeniería: automatización industrial PLC/HMI, diseño CAD SolidWorks y motor BLDC, ERP Nissan Universidad y plataformas web.">
+    <meta name="author" content="VyE Ingeniería">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=2.1.2">
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+    <link rel="manifest" href="site.webmanifest">
+</head>
+
+<body data-page="portafolio">
+    <div id="preloader" class="preloader">
+        <div class="preloader__inner">
+            <img src="assets/Isotipo Vye.png" alt="VyE" class="preloader__logo" width="80" height="80">
+            <div class="preloader__bar">
+                <div class="preloader__progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <nav id="navbar" class="navbar" data-component="navbar" data-page="portafolio"></nav>
+
+    <header class="page-hero page-hero--soft">
+        <div class="section__container">
+            <span class="sec-head-mono">PORTAFOLIO TÉCNICO</span>
+            <h1 class="page-hero__title">Proyectos reales en <span class="text-gold">planta y producción.</span></h1>
+            <p class="page-hero__lead">
+                Evidencia fotográfica de tableros e integración industrial, planos e ingeniería CAD de motores BLDC y plataformas de software desarrolladas a la medida.
+            </p>
+            <div class="page-hero__actions">
+                <a href="contacto.html" class="btn btn--primary">Cotizar proyecto similar</a>
+                <a href="servicios.html" class="btn btn--outline">Ver servicios →</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="portafolio" class="section section--portafolio">
+        <div class="section__container">
+            <!-- BLOQUE 1: AUTOMATIZACIÓN INDUSTRIAL & DISEÑO MECATRÓNICO -->
+            <p class="portafolio-group-label" data-reveal>Automatización industrial, control y diseño mecatrónico</p>
+            <div class="proj-grid proj-grid--2" data-reveal>
+                <article class="proj-card" data-proj="automatizacion" tabindex="0" role="button" aria-label="Ver 5 evidencias de Automatización Industrial, PLC y HMI">
+                    <div class="proj-card__main">
+                        <div class="proj-card__cover proj-card__cover--center">
+                            <img src="assets/portfolio/auto_0.jpg" alt="Banda transportadora automatizada con sensores 24V y sistema neumático FRL" loading="eager">
+                        </div>
+                        <div class="proj-card__body">
+                            <span class="proj-card__pill">PLC · HMI · Neumática</span>
+                            <h2 class="proj-card__title">Automatización Industrial, PLC y HMI</h2>
+                            <p class="proj-card__desc">
+                                Bandas clasificadoras neumáticas, tableros con PLC Siemens S7-1200, integración de HMI Delta DOP-107BV en gabinete IP-66 y reingeniería eléctrica.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="proj-card__footer">
+                        <div class="proj-card__author">
+                            <img class="proj-card__avatar" src="assets/Isotipo Vye.png" alt="VyE">
+                            <span class="proj-card__author-name">Mecatrónica IPN</span>
+                        </div>
+                        <span class="proj-card__date">Ver 5 evidencias ↗</span>
+                    </div>
+                </article>
+
+                <article class="proj-card" data-proj="diseno" tabindex="0" role="button" aria-label="Ver 9 evidencias de Diseño Mecatrónico CAD y Motor BLDC">
+                    <div class="proj-card__main">
+                        <div class="proj-card__cover proj-card__cover--center">
+                            <img src="assets/portfolio/diseno_0.jpg" alt="Prototipo físico de estator BLDC de 12 ranuras bobinado en cobre" loading="eager">
+                        </div>
+                        <div class="proj-card__body">
+                            <span class="proj-card__pill">SolidWorks CAD · Prototipado 3D</span>
+                            <h2 class="proj-card__title">Diseño Mecatrónico &amp; Motor BLDC</h2>
+                            <p class="proj-card__desc">
+                                Modelado 3D en SolidWorks, planos técnicos A1 acotados de rotor y estator, cálculo de flujo magnético, impresión 3D Bambu Lab y bobinado en cobre.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="proj-card__footer">
+                        <div class="proj-card__author">
+                            <img class="proj-card__avatar" src="assets/Isotipo Vye.png" alt="VyE">
+                            <span class="proj-card__author-name">Diseño e Ingeniería</span>
+                        </div>
+                        <span class="proj-card__date">Ver 9 evidencias ↗</span>
+                    </div>
+                </article>
+            </div>
+
+            <!-- BLOQUE 2: SOFTWARE A LA MEDIDA EN PRODUCCIÓN -->
+            <div class="portafolio-subhead" data-reveal>
+                <p class="portafolio-group-label">Software empresarial a la medida</p>
+                <h2 class="portafolio-subhead__title">Sistemas corporativos en <span class="text-gold">operación diaria.</span></h2>
+            </div>
+
+            <div class="feat-box" data-reveal>
+                <div class="feat-box__header">
+                    <div class="feat-box__tag-wrap">
+                        <span class="feat-box__badge">PROYECTO EMPRESARIAL A LA MEDIDA</span>
+                        <span class="feat-box__subtag">CONCESIONARIA AUTOMOTRIZ</span>
+                    </div>
+                    <span class="feat-box__note">Capturas de la plataforma real en operación</span>
+                </div>
+
+                <div class="feat-grid">
+                    <div class="feat-visual">
+                        <figure class="feat-main">
+                            <div class="feat-main__browser-bar">
+                                <div class="feat-main__browser-dots">
+                                    <span></span><span></span><span></span>
+                                </div>
+                                <span class="feat-main__browser-title">Nissan Universidad ERP · Operación &amp; Telemetría</span>
+                                <span class="feat-main__browser-zoom">Clic para ampliar ⤢</span>
+                            </div>
+                            <img id="featImg" src="assets/portfolio/nissan_1.png" alt="Dashboard de ventas y SLA del ERP Nissan Universidad" loading="lazy">
+                            <figcaption class="feat-cap">
+                                <b id="featTitle">Dashboard de ventas y SLA</b>
+                                <span id="featDesc">Regla de los 5 días: 8.8% en meta, promedio de 3.2 días. Total facturado $73.78M.</span>
+                            </figcaption>
+                        </figure>
+                        <div class="thumbs" id="featThumbs" role="tablist" aria-label="Pantallas del ERP Nissan Universidad"></div>
+                    </div>
+
+                    <div class="feat-side">
+                        <h3 class="feat-side__title">Nissan Universidad ERP</h3>
+                        <p class="feat-side__desc">Trazabilidad y control operativo en tiempo real.</p>
+
+                        <ul class="feat-list">
+                            <li><strong>Control de ventas y SLA:</strong> Seguimiento de la regla de los 5 días con tableros en vivo.</li>
+                            <li><strong>Inspección física y daños:</strong> Registro fotográfico y mapeo visual por vista del vehículo.</li>
+                            <li><strong>Pipeline de 5 etapas:</strong> Monitoreo de almacén, mantenimiento, PDI y entrega.</li>
+                            <li><strong>Gestión de usuarios y accesos:</strong> Portal con roles operativos ADPC y verificación de cuentas.</li>
+                        </ul>
+
+                        <div class="feat-nums">
+                            <div class="feat-num-item">
+                                <b>$73.78 M</b>
+                                <span>Total facturado en tablero</span>
+                            </div>
+                            <div class="feat-num-item">
+                                <b>381</b>
+                                <span>Unidades en proceso</span>
+                            </div>
+                            <div class="feat-num-item">
+                                <b>202</b>
+                                <span>Unidades en agencia</span>
+                            </div>
+                            <div class="feat-num-item">
+                                <b>5 Etapas</b>
+                                <span>Pipeline almacén a entrega</span>
+                            </div>
+                        </div>
+
+                        <div class="feat-actions">
+                            <button type="button" class="btn btn--outline btn--square" id="btnFeatViewAll">
+                                Ver las 7 pantallas completas →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BLOQUE 3: PLATAFORMA WEB CONTABLE Y SISTEMAS POS -->
+            <p class="portafolio-group-label" data-reveal>Plataformas web y soluciones punto de venta</p>
+            <div class="proj-grid" data-reveal>
+                <article class="proj-card" data-proj="contable" tabindex="0" role="button" aria-label="Ver 5 pantallas de Control Operativo y Contable">
+                    <div class="proj-card__main">
+                        <div class="proj-card__cover">
+                            <img src="assets/portfolio/contable_0.jpg" alt="Pantalla de gestión de proyectos de la plataforma Control Operativo y Contable" loading="lazy">
+                        </div>
+                        <div class="proj-card__body">
+                            <span class="proj-card__pill">Finanzas &amp; Operación</span>
+                            <h3 class="proj-card__title">Control Operativo y Contable</h3>
+                            <p class="proj-card__desc">
+                                Gestión de proyectos, contratos con control de vigencia y montos, módulo REPSE y reportes para dirección.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="proj-card__footer">
+                        <div class="proj-card__author">
+                            <img class="proj-card__avatar" src="assets/Isotipo Vye.png" alt="VyE">
+                            <span class="proj-card__author-name">Plataforma Web</span>
+                        </div>
+                        <span class="proj-card__date">Ver 5 pantallas ↗</span>
+                    </div>
+                </article>
+
+                <article class="proj-card" data-proj="billar" tabindex="0" role="button" aria-label="Ver 6 pantallas de POS Billar y Bar">
+                    <div class="proj-card__main">
+                        <div class="proj-card__cover">
+                            <img src="assets/portfolio/billar_0.jpg" alt="Pantalla principal del punto de venta POS Billar & Bar" loading="lazy">
+                        </div>
+                        <div class="proj-card__body">
+                            <span class="proj-card__pill">Punto de Venta SaaS</span>
+                            <h3 class="proj-card__title">POS Billar &amp; Bar</h3>
+                            <p class="proj-card__desc">
+                                Mesas cobradas por tiempo en tiempo real, venta en barra rápida, cortes de caja por turno e inventario con alertas.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="proj-card__footer">
+                        <div class="proj-card__author">
+                            <img class="proj-card__avatar" src="assets/Isotipo Vye.png" alt="VyE">
+                            <span class="proj-card__author-name">Entretenimiento</span>
+                        </div>
+                        <span class="proj-card__date">Ver 6 pantallas ↗</span>
+                    </div>
+                </article>
+
+                <article class="proj-card" data-proj="pos" tabindex="0" role="button" aria-label="Ver 6 pantallas de POS General Premium">
+                    <div class="proj-card__main">
+                        <div class="proj-card__cover">
+                            <img src="assets/portfolio/pos_0.jpg" alt="Pantalla principal del punto de venta POS General Premium" loading="lazy">
+                        </div>
+                        <div class="proj-card__body">
+                            <span class="proj-card__pill">Punto de Venta SaaS</span>
+                            <h3 class="proj-card__title">POS General Premium</h3>
+                            <p class="proj-card__desc">
+                                Punto de venta comercial con configuración fiscal CFDI, control de stock inteligente, licencias y roles de usuario.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="proj-card__footer">
+                        <div class="proj-card__author">
+                            <img class="proj-card__avatar" src="assets/Isotipo Vye.png" alt="VyE">
+                            <span class="proj-card__author-name">Comercio &amp; Retail</span>
+                        </div>
+                        <span class="proj-card__date">Ver 6 pantallas ↗</span>
+                    </div>
+                </article>
+            </div>
+
+            <div class="saas-note-bar" data-reveal>
+                <p class="saas-note-bar__text">
+                    ¿Buscas implementar nuestro sistema comercial bajo licencia? Conoce la ficha de producto del <strong>Punto de Venta VyE</strong>.
+                </p>
+                <div class="saas-note-bar__links">
+                    <a href="pos.html" class="saas-note-bar__link">Ir a Punto de Venta (POS SaaS) →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="footer" class="footer" data-component="footer"></footer>
+
+    <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Galería interactiva de proyectos VyE">
+        <div class="lb-top">
+            <div class="lb-meta">
+                <span class="lb-cat mono" id="lbCat"></span>
+                <b class="lb-title" id="lbTitle"></b>
+            </div>
+            <button type="button" class="lb-x" id="lbClose" aria-label="Cerrar galería">✕</button>
+        </div>
+        <div class="lb-stage">
+            <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Pantalla anterior">‹</button>
+            <figure class="lb-figure">
+                <img id="lbImg" src="assets/portfolio/auto_0.jpg" alt="Evidencia de proyecto VyE" />
+                <figcaption class="lb-caption">
+                    <b id="lbCapT"></b>
+                    <p id="lbCapD"></p>
+                </figcaption>
+            </figure>
+            <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Siguiente pantalla">›</button>
+        </div>
+        <div class="lb-count" id="lbCount"></div>
+    </div>
+
+    <div data-component="whatsapp"></div>
+
+    <script defer src="js/core/config.js?v=2.1.2"></script>
+    <script defer src="js/core/dom.js?v=2.1.2"></script>
+    <script defer src="js/core/cookies.js?v=2.1.2"></script>
+    <script defer src="js/data/portfolio.js?v=2.1.2"></script>
+    <script defer src="js/components/preloader.js?v=2.1.2"></script>
+    <script defer src="js/components/navbar.js?v=2.1.2"></script>
+    <script defer src="js/components/footer.js?v=2.1.2"></script>
+    <script defer src="js/components/whatsapp.js?v=2.1.2"></script>
+    <script defer src="js/components/cookie-banner.js?v=2.1.2"></script>
+    <script defer src="js/modules/reveal.js?v=2.1.2"></script>
+    <script defer src="js/modules/portfolio.js?v=2.1.2"></script>
+    <script defer src="js/main.js?v=2.1.2"></script>
+</body>
+
+</html>

@@ -1,0 +1,476 @@
+/* ================================================================
+   VyE INGENIERÍA — ARQUITECTURA CORPORATIVA & LANDING POS SAAS
+   Estilos unificados bajo tokens Black & Gold (Manual de Diseño VyE).
+   ================================================================ */
+
+/* ── ENCABEZADO DE PÁGINAS CORPORATIVAS ── */
+.page-hero {
+    padding: clamp(112px, 14vh, 148px) 0 clamp(44px, 6vw, 68px);
+    background: var(--bg-primary);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.page-hero--soft {
+    background: var(--bg-secondary);
+}
+
+.page-hero__title {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 3.8vw, 3.1rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    color: var(--white);
+    max-width: 22ch;
+    margin: 0 0 1rem;
+}
+
+.page-hero__lead {
+    font-size: clamp(0.98rem, 1.25vw, 1.12rem);
+    line-height: 1.65;
+    color: var(--gray-300);
+    max-width: 66ch;
+    margin: 0;
+}
+
+.page-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 1.75rem;
+}
+
+/* ── PORTADA CORPORATIVA: PILARES DE INGENIERÍA ── */
+.section--pillars {
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border-subtle);
+}
+
+.corp-pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.35rem;
+}
+
+.corp-pillar {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    padding: 1.8rem 1.65rem;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+}
+
+.corp-pillar:hover {
+    border-color: rgba(212, 175, 55, 0.45);
+    transform: translateY(-2px);
+}
+
+.corp-pillar__num {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.14em;
+    margin-bottom: 0.85rem;
+}
+
+.corp-pillar__title {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.25;
+    margin: 0 0 0.7rem;
+}
+
+.corp-pillar__desc {
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--gray-400);
+    margin: 0 0 1.15rem;
+}
+
+.corp-pillar__list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.4rem;
+    display: grid;
+    gap: 0.45rem;
+}
+
+.corp-pillar__list li {
+    font-size: 0.88rem;
+    color: var(--gray-300);
+    padding-left: 1.15rem;
+    position: relative;
+    line-height: 1.45;
+}
+
+.corp-pillar__list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.52em;
+    width: 5px;
+    height: 5px;
+    background: var(--gold);
+    transform: rotate(45deg);
+}
+
+.corp-pillar__link {
+    margin-top: auto;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--gold);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.corp-pillar__link:hover {
+    color: var(--gold-light);
+}
+
+/* ── MENCIÓN DISCRETA DE PRODUCTOS SAAS ── */
+.saas-note-bar {
+    margin-top: 2rem;
+    padding: 1.15rem 1.45rem;
+    background: #0D0D0D;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+}
+
+.saas-note-bar__text {
+    font-size: 0.9rem;
+    color: var(--gray-400);
+    margin: 0;
+}
+
+.saas-note-bar__text strong {
+    color: var(--white);
+}
+
+.saas-note-bar__links {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+}
+
+.saas-note-bar__link {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--gold);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.saas-note-bar__link:hover {
+    color: var(--gold-light);
+}
+
+/* ── PORTADA: PORTAFOLIO RESUMEN & CIERRE CORPORATIVO ── */
+.section--corp-preview {
+    background: var(--bg-primary);
+    border-top: 1px solid var(--border-subtle);
+}
+
+.corp-preview__foot {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: flex-start;
+}
+
+.section--corp-cta {
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border-subtle);
+}
+
+.corp-cta-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    padding: clamp(1.8rem, 4vw, 2.8rem);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.corp-cta-box__title {
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+    font-weight: 700;
+    color: var(--white);
+    margin: 0 0 0.65rem;
+    line-height: 1.2;
+}
+
+.corp-cta-box__desc {
+    color: var(--gray-400);
+    font-size: 0.96rem;
+    max-width: 58ch;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.corp-cta-box__actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* ── SERVICIOS.HTML: BLOQUE SAAS SECUNDARIO ── */
+.section--saas-secondary {
+    background: var(--bg-primary);
+    border-top: 1px solid var(--border-subtle);
+}
+
+.saas-secondary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.35rem;
+}
+
+.saas-secondary-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+
+.saas-secondary-card__tag {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+}
+
+.saas-secondary-card__title {
+    font-family: var(--font-heading);
+    font-size: 1.18rem;
+    font-weight: 700;
+    color: var(--white);
+    margin: 0;
+}
+
+.saas-secondary-card__desc {
+    font-size: 0.9rem;
+    color: var(--gray-400);
+    line-height: 1.55;
+    margin: 0 0 0.5rem;
+}
+
+.saas-secondary-card__actions {
+    margin-top: auto;
+}
+
+/* ── CONTACTO.HTML: SELECT DE SERVICIO ── */
+.contact-form select {
+    width: 100%;
+    padding: 12px 14px;
+    background: #141414;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.contact-form select:focus {
+    outline: none;
+    border-color: var(--gold);
+    background: #181818;
+}
+
+/* ── POS.HTML (LANDING PAGE SAAS DEDICADA) ── */
+.pos-hero {
+    padding: clamp(114px, 14vh, 148px) 0 clamp(54px, 7vw, 84px);
+    background: var(--bg-primary);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.pos-hero__grid {
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: clamp(28px, 4vw, 52px);
+    align-items: center;
+}
+
+.pos-hero__shot {
+    background: #111111;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+}
+
+.pos-hero__shot-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background: #141414;
+    border-bottom: 1px solid var(--border-subtle);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--gray-400);
+}
+
+.pos-hero__shot img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.pos-modules-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.35rem;
+}
+
+.pos-module-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.pos-module-card__img {
+    width: 100%;
+    aspect-ratio: 16/10;
+    object-fit: cover;
+    object-position: top;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.pos-module-card__body {
+    padding: 1.25rem 1.35rem;
+}
+
+.pos-module-card__title {
+    font-family: var(--font-heading);
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--white);
+    margin: 0 0 0.45rem;
+}
+
+.pos-module-card__desc {
+    font-size: 0.88rem;
+    color: var(--gray-400);
+    line-height: 1.55;
+    margin: 0;
+}
+
+.pos-plans-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.35rem;
+    align-items: stretch;
+}
+
+.pos-plan-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    padding: 1.85rem 1.65rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.pos-plan-card--featured {
+    border-color: rgba(212, 175, 55, 0.55);
+    background: #131313;
+}
+
+.pos-plan-card__tag {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.65rem;
+}
+
+.pos-plan-card__name {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--white);
+    margin: 0 0 0.4rem;
+}
+
+.pos-plan-card__price {
+    font-family: var(--font-mono);
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--gold-light);
+    padding: 0.65rem 0;
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+    margin: 0.75rem 0 1.1rem;
+}
+
+.pos-plan-card__desc {
+    font-size: 0.9rem;
+    color: var(--gray-400);
+    line-height: 1.55;
+    margin: 0 0 1rem;
+}
+
+.pos-plan-card__list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.6rem;
+    display: grid;
+    gap: 0.5rem;
+}
+
+.pos-plan-card__list li {
+    font-size: 0.88rem;
+    color: var(--gray-300);
+    padding-left: 1.2rem;
+    position: relative;
+}
+
+.pos-plan-card__list li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-weight: 700;
+}
+
+.pos-plan-card__cta {
+    margin-top: auto;
+}
+
+@media (max-width: 1024px) {
+    .corp-pillars,
+    .pos-modules-grid,
+    .pos-plans-grid,
+    .saas-secondary-grid,
+    .pos-hero__grid {
+        grid-template-columns: 1fr;
+    }
+}

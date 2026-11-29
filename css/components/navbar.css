@@ -247,39 +247,3 @@
         min-height: 44px;
     }
 }
-
-/* ── HOMEPAGE BRAND TRANSITION & CENTRADO MATEMÁTICO ── */
-@media (min-width: 769px) {
-    .homepage .navbar__menu {
-        margin-left: auto;
-    }
-
-    .homepage .navbar__logo {
-        position: fixed;
-        z-index: 1001;
-        top: 16px;
-        left: max(var(--container-pad), calc((100vw - var(--container-max)) / 2 + var(--container-pad)));
-        transform-origin: left top;
-        transform: translateY(var(--brand-offset-y, 80px)) scale(var(--brand-scale, 2.35));
-        transition: transform 60ms linear;
-        will-change: transform;
-    }
-
-    .homepage .navbar.scrolled {
-        padding: 14px 0;
-    }
-
-    .homepage .navbar__link {
-        font-size: 0.95rem;
-        padding: 10px 16px;
-    }
-
-    .homepage .navbar__cta-btn {
-        font-size: 0.95rem;
-        padding: 12px 24px;
-    }
-
-    .homepage .navbar__logo:hover {
-        opacity: 0.9;
-    }
-}

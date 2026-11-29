@@ -9,7 +9,7 @@
     const { createEl, qs, qsa } = VyE.dom;
 
     function buildNavbarContent(mount, pageConfig) {
-        mount.innerHTML = '';
+        mount.textContent = '';
 
         const logo = createEl(
             'a',
@@ -110,19 +110,8 @@
 
         buildNavbarContent(navbar, pageConfig);
 
-        const brandTransition = qs('#brandTransition', navbar);
-        const isHomepage = document.body.classList.contains('homepage');
         const navToggle = qs('#navToggle', navbar);
         const navMenu = qs('#navMenu', navbar);
-
-        function updateBrandTransition() {
-            if (!isHomepage || !brandTransition || global.innerWidth < 769) return;
-            const progress = Math.min(global.scrollY / 280, 1);
-            const remaining = 1 - progress;
-            document.documentElement.style.setProperty('--brand-scroll-progress', progress.toFixed(3));
-            document.documentElement.style.setProperty('--brand-offset-y', (remaining * 80).toFixed(1) + 'px');
-            document.documentElement.style.setProperty('--brand-scale', (1 + remaining * 1.35).toFixed(3));
-        }
 
         function handleScroll() {
             if (global.scrollY > 60) {
@@ -130,7 +119,6 @@
             } else {
                 navbar.classList.remove('scrolled');
             }
-            updateBrandTransition();
         }
 
         function closeMenu() {
@@ -159,8 +147,8 @@
             item.addEventListener('click', function () {
                 closeMenu();
                 const modalId = item.dataset.openModal;
-                if (modalId && typeof global.openM === 'function') {
-                    global.openM(modalId);
+                if (modalId && VyE.modules && VyE.modules.educore && typeof VyE.modules.educore.openModal === 'function') {
+                    VyE.modules.educore.openModal(modalId);
                 }
             });
         });
@@ -169,8 +157,8 @@
         qsa('a[href^="#"]').forEach(function (anchor) {
             anchor.addEventListener('click', function (e) {
                 const targetId = anchor.getAttribute('href');
-                if (!targetId || targetId === '#') return;
-                const target = qs(targetId);
+                if (!targetId || targetId === '#' || targetId.charAt(0) !== '#') return;
+                const target = document.getElementById(targetId.slice(1));
                 if (!target) return;
                 e.preventDefault();
                 const navHeight = navbar.offsetHeight || 72;
@@ -182,8 +170,8 @@
             });
         });
 
-        // Seguimiento de sección activa en homepage
-        if (isHomepage && 'IntersectionObserver' in global) {
+        // Seguimiento de sección activa solo en páginas one-page explícitas
+        if (document.body.dataset.scrollSpy === 'true' && 'IntersectionObserver' in global) {
             const sections = qsa('section[id]');
             const navLinks = qsa('.navbar__link', navbar);
             const sectionObserver = new IntersectionObserver(
@@ -204,7 +192,6 @@
         }
 
         global.addEventListener('scroll', handleScroll, { passive: true });
-        global.addEventListener('resize', updateBrandTransition, { passive: true });
         handleScroll();
         initScrollProgress();
     }

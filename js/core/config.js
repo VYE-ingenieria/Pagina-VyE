@@ -9,8 +9,31 @@
 
     const WHATSAPP_NUMBER = '527718429946';
 
+    const CORPORATE_LINKS = [
+        { label: 'Inicio', href: 'index.html', key: 'home' },
+        { label: 'Servicios', href: 'servicios.html', key: 'servicios' },
+        { label: 'Portafolio', href: 'portafolio.html', key: 'portafolio' },
+        { label: 'Nosotros', href: 'nosotros.html', key: 'nosotros' },
+        { label: 'Contacto', href: 'contacto.html', key: 'contacto' }
+    ];
+
+    function buildCorpNav(activeKey) {
+        return {
+            logoHref: 'index.html',
+            isBrandAnimated: false,
+            links: CORPORATE_LINKS.map(function (item) {
+                return {
+                    label: item.label,
+                    href: item.href,
+                    active: item.key === activeKey
+                };
+            }),
+            cta: { label: 'Cotizar proyecto', href: 'contacto.html', type: 'link' }
+        };
+    }
+
     VyE.config = {
-        version: '2.0.0',
+        version: '2.1.2',
         brand: {
             name: 'VyE Ingeniería',
             shortName: 'VYE',
@@ -30,63 +53,47 @@
             }
         },
         navigation: {
-            home: {
-                logoHref: '#hero',
-                isBrandAnimated: true,
-                links: [
-                    { label: 'El Reto', href: '#reto' },
-                    { label: 'Servicios', href: '#servicios' },
-                    { label: 'Portafolio', href: '#portafolio' },
-                    { label: 'Proceso', href: '#proceso' },
-                    { label: 'Nosotros', href: '#nosotros' }
-                ],
-                cta: { label: 'Diagnóstico Gratis', href: '#contacto', type: 'link' }
-            },
-            nosotros: {
-                logoHref: 'index.html#hero',
+            home: buildCorpNav('home'),
+            servicios: buildCorpNav('servicios'),
+            portafolio: buildCorpNav('portafolio'),
+            nosotros: buildCorpNav('nosotros'),
+            contacto: buildCorpNav('contacto'),
+            legal: buildCorpNav('legal'),
+            pos: {
+                logoHref: 'index.html',
                 isBrandAnimated: false,
                 links: [
-                    { label: 'Inicio', href: 'index.html#hero' },
-                    { label: 'El Reto', href: 'index.html#reto' },
-                    { label: 'Servicios', href: 'index.html#servicios' },
-                    { label: 'Portafolio', href: 'index.html#portafolio' },
-                    { label: 'Proceso', href: 'index.html#proceso' },
-                    { label: 'Nosotros', href: 'nosotros.html', active: true }
+                    { label: 'VyE Corporativo', href: 'index.html' },
+                    { label: 'Módulos', href: '#modulos-pos' },
+                    { label: 'Ediciones', href: '#planes-pos' },
+                    { label: 'Portafolio', href: 'portafolio.html' }
                 ],
-                cta: { label: 'Diagnóstico Gratis', href: 'index.html#contacto', type: 'link' }
+                cta: { label: 'Solicitar licencia', href: '#planes-pos', type: 'link' }
             },
             educore: {
-                logoHref: 'index.html#hero',
+                logoHref: 'index.html',
                 isBrandAnimated: false,
                 links: [
-                    { label: 'Inicio VyE', href: 'index.html#hero' },
-                    { label: 'Servicios', href: 'index.html#servicios' },
+                    { label: 'VyE Corporativo', href: 'index.html' },
+                    { label: 'Servicios', href: 'servicios.html' },
                     { label: 'EduCore', href: '#hero', active: true },
                     { label: 'Nosotros', href: 'nosotros.html' }
                 ],
                 cta: { label: 'Solicitar Demo', openModal: 'mDemo', type: 'button' }
-            },
-            legal: {
-                logoHref: 'index.html#hero',
-                isBrandAnimated: false,
-                links: [
-                    { label: 'Inicio', href: 'index.html#hero' },
-                    { label: 'Servicios', href: 'index.html#servicios' },
-                    { label: 'Portafolio', href: 'index.html#portafolio' },
-                    { label: 'Nosotros', href: 'nosotros.html' }
-                ],
-                cta: { label: 'Diagnóstico Gratis', href: 'index.html#contacto', type: 'link' }
             }
         },
         footer: {
-            description: 'Software y automatización para empresas. Soluciones a medida con impacto operativo real.',
+            description: 'Automatización industrial, diseño mecatrónico CAD, desarrollo de software a medida y plataformas web corporativas.',
             quickLinks: [
-                { label: 'Inicio', href: 'index.html#hero' },
+                { label: 'Inicio', href: 'index.html' },
+                { label: 'Servicios', href: 'servicios.html' },
+                { label: 'Portafolio', href: 'portafolio.html' },
                 { label: 'Nosotros', href: 'nosotros.html' },
-                { label: 'EduCore (SGE)', href: 'indexSGE.html' },
-                { label: 'Privacidad y Cookies', href: 'privacidad.html' }
+                { label: 'Contacto', href: 'contacto.html' },
+                { label: 'Punto de Venta (SaaS)', href: 'pos.html' },
+                { label: 'EduCore (SGE)', href: 'indexSGE.html' }
             ],
-            phrases: ['Soluciones a medida', 'Resultados reales', 'Soporte continuo']
+            phrases: ['Automatización industrial', 'Software a medida', 'Cotización por proyecto']
         },
         cookies: {
             consentCookieName: 'vye_cookie_consent',

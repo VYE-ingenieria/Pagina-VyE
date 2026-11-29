@@ -208,6 +208,10 @@
     filter: brightness(0.96) contrast(1.03);
 }
 
+.hero-showcase__img--center {
+    object-position: center center;
+}
+
 /* ── Barrita inferior de progreso en tiempo real (4.5s) ── */
 .hero-showcase__progress {
     position: absolute;
@@ -308,12 +312,12 @@
         display: flex;
         flex-direction: column;
         justify-content: center;
-        padding: clamp(90px, 11vh, 120px) 0 clamp(24px, 3vh, 36px);
+        padding: clamp(88px, 10vh, 108px) 0 clamp(24px, 3vh, 36px);
         box-sizing: border-box;
     }
 
     .homepage .hero__content {
-        padding-top: 155px;
+        padding-top: 0;
     }
 
     .homepage .hero__grid {

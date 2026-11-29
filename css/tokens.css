@@ -91,9 +91,4 @@
     --z-modal: 10050;
     --z-preloader: 99999;
     --z-progress: 10001;
-
-    /* 12. Homepage brand scroll variables */
-    --brand-scroll-progress: 0;
-    --brand-offset-y: 80px;
-    --brand-scale: 2.35;
 }
