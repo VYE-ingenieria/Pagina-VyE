@@ -99,6 +99,7 @@
         const btnFeatViewAll = document.getElementById('btnFeatViewAll');
 
         const lbImg = document.getElementById('lbImg');
+        const lbParallax = document.getElementById('lbParallax');
         const lbVideoWrap = document.getElementById('lbVideoWrap');
         const lbTitle = document.getElementById('lbTitle');
         const lbCat = document.getElementById('lbCat');
@@ -115,19 +116,44 @@
             lbVideoWrap.hidden = true;
         }
 
+        /* Parallax de profundidad SOLO para fotos no-software.
+           Las capturas de software (nissan/contable/billar/pos) son
+           imágenes planas y siempre usan el <img> normal. El mapa de
+           profundidad es precompilado: assets/portfolio/*.depth.png
+           (img-auto-parallax-build, modelo fastdepth). Sin WebGPU o
+           sin mapa, el componente cae a <img> normal. */
+        var PARALLAX_PROJECTS = { automatizacion: true, diseno: true };
+
+        function depthSrc(src) {
+            return String(src || '').replace(/\.(jpe?g|png)$/i, '.depth.png');
+        }
+
+        function isParallaxShot(key, shot) {
+            return Boolean(PARALLAX_PROJECTS[key] && shot && !shot.youtubeId);
+        }
+
         function renderLb() {
             if (!lbProj || !lbProj.shots || !lbProj.shots[lbIdx]) return;
             const s = lbProj.shots[lbIdx];
             if (s.youtubeId && lbVideoWrap) {
                 if (lbImg) lbImg.hidden = true;
+                if (lbParallax) lbParallax.hidden = true;
                 lbVideoWrap.hidden = false;
                 mountYouTubePlayer(lbVideoWrap, {
                     videoId: s.youtubeId,
                     title: s.t + ' — ' + lbProj.title,
                     autoPlay: true
                 });
+            } else if (isParallaxShot(lbKey, s) && lbParallax) {
+                clearLbVideo();
+                if (lbImg) lbImg.hidden = true;
+                lbParallax.hidden = false;
+                lbParallax.setAttribute('src', s.src);
+                lbParallax.setAttribute('src-depth', depthSrc(s.src));
+                lbParallax.setAttribute('alt', s.t + ' — ' + lbProj.title);
             } else {
                 clearLbVideo();
+                if (lbParallax) lbParallax.hidden = true;
                 if (lbImg) {
                     lbImg.hidden = false;
                     lbImg.src = s.src;
@@ -158,6 +184,7 @@
 
         function closeLb() {
             clearLbVideo();
+            if (lbParallax) lbParallax.hidden = true;
             if (lb) {
                 lb.classList.remove('open');
                 document.body.style.overflow = '';

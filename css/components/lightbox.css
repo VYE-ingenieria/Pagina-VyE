@@ -116,6 +116,18 @@
     box-shadow: 0 12px 40px rgba(0, 0, 0, 0.85);
 }
 
+/* Parallax en lightbox: mismo marco que la <img> (solo fotos
+   no-software: automatización y diseño BLDC). */
+.lb-figure img-auto-parallax {
+    display: block;
+    max-width: 100%;
+    max-height: 68vh;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: #000;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.85);
+}
+
 .lb-figure [hidden] {
     display: none !important;
 }

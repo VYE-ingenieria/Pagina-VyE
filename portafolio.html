@@ -58,7 +58,7 @@
                 <article class="proj-card" data-proj="automatizacion" tabindex="0" role="button" aria-label="Ver 6 evidencias de Automatización Industrial, PLC y HMI">
                     <div class="proj-card__main">
                         <div class="proj-card__cover proj-card__cover--center">
-                            <img src="assets/portfolio/auto_0.jpg" alt="Banda transportadora automatizada con sensores 24V y sistema neumático FRL" loading="eager">
+                            <img-auto-parallax src="assets/portfolio/auto_0.jpg" src-depth="assets/portfolio/auto_0.depth.png" alt="Banda transportadora automatizada con sensores 24V y sistema neumático FRL" loading="eager" strength="0.03" trigger="hover scroll" smoothing="300" idle="sway"></img-auto-parallax>
                         </div>
                         <div class="proj-card__body">
                             <span class="proj-card__pill">PLC · HMI · Neumática</span>
@@ -80,7 +80,7 @@
                 <article class="proj-card" data-proj="diseno" tabindex="0" role="button" aria-label="Ver 9 evidencias de Diseño Mecatrónico CAD y Motor BLDC">
                     <div class="proj-card__main">
                         <div class="proj-card__cover proj-card__cover--center">
-                            <img src="assets/portfolio/diseno_0.jpg" alt="Prototipo físico de estator BLDC de 12 ranuras bobinado en cobre" loading="eager">
+                            <img-auto-parallax src="assets/portfolio/diseno_0.jpg" src-depth="assets/portfolio/diseno_0.depth.png" alt="Prototipo físico de estator BLDC de 12 ranuras bobinado en cobre" loading="eager" strength="0.03" trigger="hover scroll" smoothing="300" idle="sway"></img-auto-parallax>
                         </div>
                         <div class="proj-card__body">
                             <span class="proj-card__pill">SolidWorks CAD · Prototipado 3D</span>
@@ -328,6 +328,7 @@
             <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Pantalla anterior">‹</button>
             <figure class="lb-figure">
                 <img id="lbImg" src="assets/portfolio/auto_0.jpg" alt="Evidencia de proyecto VyE" />
+                <img-auto-parallax id="lbParallax" src="assets/portfolio/auto_0.jpg" src-depth="assets/portfolio/auto_0.depth.png" alt="Evidencia de proyecto VyE" strength="0.03" trigger="hover scroll" smoothing="300" idle="sway" hidden></img-auto-parallax>
                 <div class="lb-media-frame" id="lbVideoWrap" hidden></div>
                 <figcaption class="lb-caption">
                     <b id="lbCapT"></b>
@@ -351,6 +352,7 @@
     <script defer src="js/components/whatsapp.js?v=2.1.4"></script>
     <script defer src="js/components/cookie-banner.js?v=2.1.4"></script>
     <script defer src="js/modules/reveal.js?v=2.1.4"></script>
+    <script type="module" src="js/vendor/img-auto-parallax/define.mjs?v=0.3.1"></script>
     <script defer src="js/modules/portfolio.js?v=2.1.4"></script>
     <script defer src="js/main.js?v=2.1.4"></script>
 </body>

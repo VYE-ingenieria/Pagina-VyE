@@ -379,11 +379,28 @@
     transition: transform 0.35s var(--ease-out);
 }
 
+/* img-auto-parallax: mismo encuadre que el <img> al que reemplaza.
+   Solo en portadas no-software (automatización / diseño BLDC). */
+.proj-card__cover img-auto-parallax {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.35s var(--ease-out);
+}
+
+.proj-card__cover--center img-auto-parallax {
+    object-position: center;
+}
+
 .proj-card__cover--center img {
     object-position: center;
 }
 
 .proj-card:hover .proj-card__cover img {
+    transform: scale(1.03);
+}
+
+.proj-card:hover .proj-card__cover img-auto-parallax {
     transform: scale(1.03);
 }
 
