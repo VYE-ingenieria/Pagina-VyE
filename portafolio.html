@@ -54,7 +54,30 @@
         <div class="section__container">
             <!-- BLOQUE 1: AUTOMATIZACIÓN INDUSTRIAL & DISEÑO MECATRÓNICO -->
             <p class="portafolio-group-label" data-reveal>Automatización industrial, control y diseño mecatrónico</p>
-            <div class="proj-grid proj-grid--2" data-reveal>
+            <div class="proj-grid" data-reveal>
+                <article class="proj-card" data-proj="nissan" tabindex="0" role="button" aria-label="Ver 7 pantallas del ERP Nissan Universidad">
+                    <div class="proj-card__main">
+                        <div class="proj-card__cover">
+                            <img src="assets/portfolio/nissan_1.png" alt="Dashboard de ventas y SLA del ERP Nissan Universidad" loading="eager">
+                            <img class="proj-card__brand" src="assets/Logo-Nissan-sin-fondo.svg" alt="Nissan" loading="lazy">
+                        </div>
+                        <div class="proj-card__body">
+                            <span class="proj-card__pill">ERP · Concesionaria</span>
+                            <h2 class="proj-card__title">Nissan Universidad ERP</h2>
+                            <p class="proj-card__desc">
+                                Trazabilidad vehicular de 5 etapas, inspección fotográfica de daños y control de SLA en tiempo real.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="proj-card__footer">
+                        <div class="proj-card__author">
+                            <img class="proj-card__avatar" src="assets/Isotipo Vye.png" alt="VyE">
+                            <span class="proj-card__author-name">Software Empresarial</span>
+                        </div>
+                        <span class="proj-card__date">Ver 7 pantallas ↗</span>
+                    </div>
+                </article>
+
                 <article class="proj-card" data-proj="automatizacion" tabindex="0" role="button" aria-label="Ver 6 evidencias de Automatización Industrial, PLC y HMI">
                     <div class="proj-card__main">
                         <div class="proj-card__cover proj-card__cover--center">
@@ -71,7 +94,7 @@
                     <div class="proj-card__footer">
                         <div class="proj-card__author">
                             <img class="proj-card__avatar" src="assets/Isotipo Vye.png" alt="VyE">
-                            <span class="proj-card__author-name">Mecatrónica IPN</span>
+                            <span class="proj-card__author-name">Automatización Industrial</span>
                         </div>
                         <span class="proj-card__date">Ver 6 evidencias ↗</span>
                     </div>
@@ -98,6 +121,24 @@
                         <span class="proj-card__date">Ver 9 evidencias ↗</span>
                     </div>
                 </article>
+            </div>
+
+            <div class="feat-box exb-box" id="vista-explotada-bldc" data-reveal>
+                <div class="feat-box__header">
+                    <div class="feat-box__tag-wrap">
+                        <span class="feat-box__badge">VISTA EXPLOTADA · INGENIERÍA</span>
+                        <span class="feat-box__subtag">MOTOR BLDC · SOLIDWORKS · PLANOS A1</span>
+                    </div>
+                    <span class="feat-box__note">Despiece interactivo · Cotas reales del plano</span>
+                </div>
+                <div class="exb" data-exploded-bldc data-variant="full">
+                    <noscript>La vista explotada del motor BLDC necesita JavaScript. Puedes ver las fotos reales del prototipo en la galería del proyecto Diseño Mecatrónico CAD &amp; Motor BLDC.</noscript>
+                </div>
+                <div class="feat-actions" style="margin-top: 1.2rem;">
+                    <button type="button" class="btn btn--outline btn--square" data-open-proj="diseno">
+                        Ver las 9 evidencias en galería →
+                    </button>
+                </div>
             </div>
 
             <div class="feat-box auto-demo-box" id="demo-hmi" data-reveal>
@@ -154,79 +195,6 @@
                         <div class="auto-demo-actions">
                             <button type="button" class="btn btn--outline btn--square" data-open-proj="automatizacion">
                                 Ver las 6 evidencias en galería →
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- BLOQUE 2: SOFTWARE A LA MEDIDA EN PRODUCCIÓN -->
-            <div class="portafolio-subhead" data-reveal>
-                <p class="portafolio-group-label">Software empresarial a la medida</p>
-                <h2 class="portafolio-subhead__title">Sistemas corporativos en <span class="text-gold">operación diaria.</span></h2>
-            </div>
-
-            <div class="feat-box" data-reveal>
-                <div class="feat-box__header">
-                    <div class="feat-box__tag-wrap">
-                        <span class="feat-box__badge">PROYECTO EMPRESARIAL A LA MEDIDA</span>
-                        <span class="feat-box__subtag">CONCESIONARIA AUTOMOTRIZ</span>
-                    </div>
-                    <span class="feat-box__note">Capturas de la plataforma real en operación</span>
-                </div>
-
-                <div class="feat-grid">
-                    <div class="feat-visual">
-                        <figure class="feat-main">
-                            <div class="feat-main__browser-bar">
-                                <div class="feat-main__browser-dots">
-                                    <span></span><span></span><span></span>
-                                </div>
-                                <span class="feat-main__browser-title">Nissan Universidad ERP · Operación &amp; Telemetría</span>
-                                <span class="feat-main__browser-zoom">Clic para ampliar ⤢</span>
-                            </div>
-                            <img id="featImg" src="assets/portfolio/nissan_1.png" alt="Dashboard de ventas y SLA del ERP Nissan Universidad" loading="lazy">
-                            <figcaption class="feat-cap">
-                                <b id="featTitle">Dashboard de ventas y SLA</b>
-                                <span id="featDesc">Regla de los 5 días: 8.8% en meta, promedio de 3.2 días. Total facturado $73.78M.</span>
-                            </figcaption>
-                        </figure>
-                        <div class="thumbs" id="featThumbs" role="tablist" aria-label="Pantallas del ERP Nissan Universidad"></div>
-                    </div>
-
-                    <div class="feat-side">
-                        <h3 class="feat-side__title">Nissan Universidad ERP</h3>
-                        <p class="feat-side__desc">Trazabilidad y control operativo en tiempo real.</p>
-
-                        <ul class="feat-list">
-                            <li><strong>Control de ventas y SLA:</strong> Seguimiento de la regla de los 5 días con tableros en vivo.</li>
-                            <li><strong>Inspección física y daños:</strong> Registro fotográfico y mapeo visual por vista del vehículo.</li>
-                            <li><strong>Pipeline de 5 etapas:</strong> Monitoreo de almacén, mantenimiento, PDI y entrega.</li>
-                            <li><strong>Gestión de usuarios y accesos:</strong> Portal con roles operativos ADPC y verificación de cuentas.</li>
-                        </ul>
-
-                        <div class="feat-nums">
-                            <div class="feat-num-item">
-                                <b>$73.78 M</b>
-                                <span>Total facturado en tablero</span>
-                            </div>
-                            <div class="feat-num-item">
-                                <b>381</b>
-                                <span>Unidades en proceso</span>
-                            </div>
-                            <div class="feat-num-item">
-                                <b>202</b>
-                                <span>Unidades en agencia</span>
-                            </div>
-                            <div class="feat-num-item">
-                                <b>5 Etapas</b>
-                                <span>Pipeline almacén a entrega</span>
-                            </div>
-                        </div>
-
-                        <div class="feat-actions">
-                            <button type="button" class="btn btn--outline btn--square" id="btnFeatViewAll">
-                                Ver las 7 pantallas completas →
                             </button>
                         </div>
                     </div>
@@ -328,6 +296,7 @@
             <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Pantalla anterior">‹</button>
             <figure class="lb-figure">
                 <img id="lbImg" src="assets/portfolio/auto_0.jpg" alt="Evidencia de proyecto VyE" />
+                <div class="lb-blur-layer" id="lbBlurLayer" aria-hidden="true"></div>
                 <div class="lb-media-frame" id="lbVideoWrap" hidden></div>
                 <figcaption class="lb-caption">
                     <b id="lbCapT"></b>
@@ -337,6 +306,9 @@
             <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Siguiente pantalla">›</button>
         </div>
         <div class="lb-count" id="lbCount"></div>
+        <div class="lb-exploded" id="lbExplodedWrap" hidden>
+            <button type="button" class="btn btn--primary" id="lbExploded">Ver vista explotada del motor BLDC →</button>
+        </div>
     </div>
 
     <div data-component="whatsapp"></div>
@@ -352,6 +324,7 @@
     <script defer src="js/components/cookie-banner.js?v=2.1.4"></script>
     <script defer src="js/modules/reveal.js?v=2.1.4"></script>
     <script defer src="js/modules/portfolio.js?v=2.1.4"></script>
+    <script defer src="js/modules/exploded-bldc.js?v=2.1.5"></script>
     <script defer src="js/main.js?v=2.1.4"></script>
 </body>
 

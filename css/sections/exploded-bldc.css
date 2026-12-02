@@ -1,0 +1,368 @@
+/* ================================================================
+   VyE INGENIERÍA — VISTA EXPLOTADA MOTOR BLDC
+   Estilos del visor interactivo (negro / dorado, tokens VyE).
+   ================================================================ */
+
+.exb {
+    background: #0b0b0b;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    padding: 1.6rem;
+    color: var(--text-primary);
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.exb__head {
+    margin-bottom: 1rem;
+}
+
+.exb__title {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--white);
+    margin: 0 0 0.25rem;
+}
+
+.exb__sub {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--gold);
+    letter-spacing: 0.06em;
+    margin: 0;
+}
+
+.exb__stage {
+    position: relative;
+    background:
+        radial-gradient(ellipse 70% 55% at 50% 42%, rgba(212, 175, 55, 0.16), transparent 70%),
+        #161616;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+}
+
+.exb__canvas {
+    display: block;
+    width: 100%;
+    height: 440px;
+    touch-action: none;
+    cursor: grab;
+}
+
+.exb__canvas:active {
+    cursor: grabbing;
+}
+
+.exb__canvas:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: -2px;
+}
+
+.exb__hint {
+    position: absolute;
+    left: 0.8rem;
+    bottom: 0.6rem;
+    margin: 0;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    background: rgba(8, 8, 8, 0.72);
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    pointer-events: none;
+    max-width: calc(100% - 1.6rem);
+}
+
+.exb__controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 0.9rem;
+}
+
+.exb__slider-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex: 1 1 260px;
+    min-width: 220px;
+}
+
+.exb__slider-label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+.exb__slider {
+    flex: 1;
+    accent-color: var(--gold);
+    min-width: 120px;
+}
+
+.exb__slider-val {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--gold);
+    min-width: 3ch;
+    text-align: right;
+}
+
+.exb__btn {
+    font-family: var(--font-heading);
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 0.5rem 0.9rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: transparent;
+    color: var(--text-primary);
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.exb__btn:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+.exb__btn--gold {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #111111;
+}
+
+.exb__btn--gold:hover {
+    background: var(--gold-hover);
+    color: #111111;
+}
+
+.exb__btn--zoom {
+    min-width: 2.2rem;
+    padding: 0.5rem 0.6rem;
+    font-size: 1rem;
+    line-height: 1;
+}
+
+.exb__body {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+    margin-top: 1.2rem;
+}
+
+@media (min-width: 860px) {
+    .exb__body {
+        grid-template-columns: 1.25fr 1fr;
+    }
+
+    .exb__parts-title {
+        grid-column: 1;
+    }
+
+    .exb__parts {
+        grid-column: 1;
+    }
+
+    .exb__data {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+    }
+}
+
+.exb__parts-title,
+.exb__data-title {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 0 0 0.6rem;
+}
+
+.exb__parts {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.exb__part-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    width: 100%;
+    text-align: left;
+    background: #111111;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 0.6rem 0.7rem;
+    color: var(--text-primary);
+    cursor: pointer;
+}
+
+.exb__part-btn:hover {
+    border-color: var(--gold);
+}
+
+.exb__part.is-solo .exb__part-btn {
+    border-color: var(--gold);
+    background: var(--gold-dim);
+}
+
+.exb__part-num {
+    flex: 0 0 auto;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: var(--gold);
+    color: #111111;
+    font-size: 0.8rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0.1rem;
+}
+
+.exb__part-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+}
+
+.exb__part-text strong {
+    font-size: 0.88rem;
+    font-weight: 700;
+}
+
+.exb__part-dims {
+    font-size: 0.76rem;
+    color: var(--text-secondary);
+    line-height: 1.35;
+}
+
+.exb__data {
+    background: #111111;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.1rem;
+    align-self: start;
+}
+
+.exb__data-list {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.35rem 0.9rem;
+    margin: 0 0 0.8rem;
+    font-size: 0.84rem;
+}
+
+.exb__data-list dt {
+    color: var(--text-secondary);
+}
+
+.exb__data-list dd {
+    margin: 0;
+    color: var(--text-primary);
+    font-weight: 600;
+    text-align: right;
+}
+
+.exb__note {
+    font-size: 0.76rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+    margin: 0 0 0.8rem;
+}
+
+.exb__link {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--gold);
+    text-decoration: none;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    font-family: inherit;
+    text-align: left;
+}
+
+.exb__link:hover {
+    text-decoration: underline;
+}
+
+/* Contenedor del visor compacto en Servicios (mismo despiece). */
+.exb-wrap {
+    margin: 0 0 1.6rem;
+}
+
+.exb-wrap .svc-ex {
+    margin-top: 0.7rem;
+}
+
+/* Distintivo Nissan (logo blanco) en la tarjeta del proyecto. */
+.proj-card__cover {
+    position: relative;
+}
+
+.proj-card__cover img.proj-card__brand {
+    position: absolute;
+    top: 0.7rem;
+    right: 0.7rem;
+    width: auto;
+    height: 30px;
+    max-width: 96px;
+    object-fit: contain;
+    transform: none;
+    background: rgba(8, 8, 8, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 6px;
+    padding: 4px 8px;
+}
+
+/* Botón "Ver vista explotada" dentro del lightbox del portafolio. */
+.lb-exploded {
+    display: flex;
+    justify-content: center;
+    padding: 0 1rem 1.1rem;
+}
+
+.lb-exploded[hidden] {
+    display: none;
+}
+
+@media (max-width: 640px) {
+    .exb {
+        padding: 1rem;
+    }
+
+    .exb__canvas {
+        height: 320px;
+    }
+
+    .exb__controls {
+        gap: 0.45rem;
+    }
+
+    .exb__btn {
+        padding: 0.45rem 0.7rem;
+    }
+
+.proj-card__cover img.proj-card__brand {
+        height: 24px;
+        max-width: 78px;
+    }
+}

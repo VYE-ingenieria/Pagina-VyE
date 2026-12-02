@@ -90,8 +90,7 @@
                 { label: 'Portafolio', href: 'portafolio.html' },
                 { label: 'Nosotros', href: 'nosotros.html' },
                 { label: 'Contacto', href: 'contacto.html' },
-                { label: 'Punto de Venta (SaaS)', href: 'pos.html' },
-                { label: 'EduCore (SGE)', href: 'indexSGE.html' }
+                { label: 'Punto de Venta (SaaS)', href: 'pos.html' }
             ],
             phrases: ['Automatización industrial', 'Software a medida', 'Cotización por proyecto']
         },
