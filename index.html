@@ -9,7 +9,7 @@
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>VyE Ingeniería — Automatización Industrial, Software a Medida y Desarrollo Web</title>
     <meta name="description"
-        content="VyE Ingeniería: Automatización industrial con PLC y HMI, diseño mecatrónico CAD, desarrollo de software a medida y plataformas web corporativas por cotización de proyecto.">
+        content="VyE Ingeniería: Automatización industrial con PLC y HMI, ingeniería CAD 3D, desarrollo de software a medida y plataformas web corporativas por cotización de proyecto.">
     <meta name="keywords"
         content="automatización industrial, PLC Siemens, HMI Delta, diseño CAD SolidWorks, software a medida, desarrollo web corporativo, México">
     <meta name="author" content="VyE Ingeniería">
@@ -23,7 +23,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=2.1.4">
+    <link rel="stylesheet" href="style.css?v=2.2.0">
     <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
@@ -89,8 +89,8 @@
                             <div class="hero-showcase__slide active" data-index="0" data-label="01 · AUTOMATIZACIÓN &amp; CONTROL PLC">
                                 <img src="assets/portfolio/auto_0.jpg" alt="Banda transportadora automatizada con sensores y neumática" class="hero-showcase__img hero-showcase__img--center" loading="eager">
                             </div>
-                            <div class="hero-showcase__slide" data-index="1" data-label="02 · DISEÑO CAD &amp; PROTOTIPADO 3D">
-                                <img src="assets/portfolio/diseno_0.jpg" alt="Prototipo físico de estator BLDC bobinado en cobre" class="hero-showcase__img hero-showcase__img--center" loading="lazy">
+                            <div class="hero-showcase__slide" data-index="1" data-label="02 · INGENIERÍA CAD &amp; PROTOTIPADO 3D">
+                                <img src="assets/portfolio/diseno_cover.jpg" alt="Modelo CAD 3D de conjunto electromecánico desarrollado en SolidWorks" class="hero-showcase__img hero-showcase__img--center" loading="lazy">
                             </div>
                             <div class="hero-showcase__slide" data-index="2" data-label="03 · SOFTWARE A LA MEDIDA &amp; ERP">
                                 <img src="assets/portfolio/nissan_1.png" alt="Dashboard real del ERP Nissan Universidad" class="hero-showcase__img" loading="lazy">
@@ -152,7 +152,7 @@
             <div class="corp-pillars" data-reveal>
                 <article class="corp-pillar">
                     <span class="corp-pillar__num">01 · AUTOMATIZACIÓN &amp; CAD</span>
-                    <h3 class="corp-pillar__title">Automatización Industrial y Diseño Mecatrónico</h3>
+                    <h3 class="corp-pillar__title">Automatización Industrial e Ingeniería CAD</h3>
                     <p class="corp-pillar__desc">Integración de tableros eléctricos, control lógico programable, neumática y modelado mecánico para entornos productivos.</p>
                     <ul class="corp-pillar__list">
                         <li>PLC Siemens S7-1200 y pantallas HMI Delta IP-66</li>
@@ -251,15 +251,15 @@
                     </div>
                 </article>
 
-                <article class="proj-card" data-proj="diseno" tabindex="0" role="button" aria-label="Ver 9 evidencias de Diseño Mecatrónico CAD y Motor BLDC">
+                <article class="proj-card" data-proj="diseno" tabindex="0" role="button" aria-label="Explorar vista explotada 3D y 5 evidencias CAD de Ingeniería CAD 3D y Desarrollo Electromecánico">
                     <div class="proj-card__main">
                         <div class="proj-card__cover proj-card__cover--center">
-                            <img src="assets/portfolio/diseno_0.jpg" alt="Prototipo físico de estator BLDC de 12 ranuras bobinado en cobre" loading="lazy">
+                            <img src="assets/portfolio/diseno_cover.jpg" alt="Modelo CAD 3D de conjunto electromecánico desarrollado en SolidWorks" loading="lazy">
                         </div>
                         <div class="proj-card__body">
-                            <span class="proj-card__pill">SolidWorks CAD · 3D</span>
-                            <h3 class="proj-card__title">Diseño Mecatrónico &amp; Motor BLDC</h3>
-                            <p class="proj-card__desc">Planos A1 acotados de rotor y estator, cálculo de flujo magnético, impresión 3D y embobinado.</p>
+                            <span class="proj-card__pill">SolidWorks CAD · Planos A1</span>
+                            <h3 class="proj-card__title">Ingeniería CAD 3D y Desarrollo Electromecánico</h3>
+                            <p class="proj-card__desc">Modelado paramétrico en SolidWorks, planos de fabricación A1 con tolerancias, prototipado funcional y vista explotada 3D.</p>
                         </div>
                     </div>
                     <div class="proj-card__footer">
@@ -267,7 +267,7 @@
                             <img class="proj-card__avatar" src="assets/Isotipo Vye.png" alt="VyE">
                             <span class="proj-card__author-name">Diseño e Ingeniería</span>
                         </div>
-                        <span class="proj-card__date">Ver 9 evidencias ↗</span>
+                        <span class="proj-card__date">Ver CAD y 3D (5) ↗</span>
                     </div>
                 </article>
             </div>
@@ -350,9 +350,19 @@
                 <span class="lb-cat mono" id="lbCat"></span>
                 <b class="lb-title" id="lbTitle"></b>
             </div>
-            <button type="button" class="lb-x" id="lbClose" aria-label="Cerrar galería">✕</button>
+            <div class="lb-top__actions">
+                <div class="lb-tabs" id="lbTabs" role="tablist" aria-label="Vistas del proyecto de diseño CAD" hidden>
+                    <button type="button" class="lb-tab is-active" id="lbTabExploded" data-lb-tab="exploded" role="tab" aria-selected="true">
+                        Vista explotada 3D
+                    </button>
+                    <button type="button" class="lb-tab" id="lbTabGallery" data-lb-tab="gallery" role="tab" aria-selected="false">
+                        Evidencias CAD (<span id="lbTabGalleryCount">5</span>)
+                    </button>
+                </div>
+                <button type="button" class="lb-x" id="lbClose" aria-label="Cerrar galería">✕</button>
+            </div>
         </div>
-        <div class="lb-stage">
+        <div class="lb-stage" id="lbStage">
             <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Pantalla anterior">‹</button>
             <figure class="lb-figure">
                 <img id="lbImg" src="assets/portfolio/auto_0.jpg" alt="Evidencia de proyecto VyE" />
@@ -366,8 +376,10 @@
             <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Siguiente pantalla">›</button>
         </div>
         <div class="lb-count" id="lbCount"></div>
-        <div class="lb-exploded" id="lbExplodedWrap" hidden>
-            <button type="button" class="btn btn--primary" id="lbExploded">Ver vista explotada del motor BLDC →</button>
+        <div class="lb-exploded-panel" id="lbExplodedPanel" hidden>
+            <div class="exb exb--modal" id="lbExplodedViewer" data-exploded-bldc data-variant="modal">
+                <noscript>La vista explotada 3D requiere JavaScript. Consulta las evidencias CAD en la galería del proyecto.</noscript>
+            </div>
         </div>
     </div>
 
@@ -377,7 +389,7 @@
     <script defer src="js/core/config.js?v=2.1.4"></script>
     <script defer src="js/core/dom.js?v=2.1.4"></script>
     <script defer src="js/core/cookies.js?v=2.1.4"></script>
-    <script defer src="js/data/portfolio.js?v=2.1.4"></script>
+    <script defer src="js/data/portfolio.js?v=2.2.0"></script>
     <script defer src="js/components/preloader.js?v=2.1.4"></script>
     <script defer src="js/components/navbar.js?v=2.1.4"></script>
     <script defer src="js/components/footer.js?v=2.1.4"></script>
@@ -387,8 +399,8 @@
     <script defer src="js/modules/hero-bg.js?v=2.1.4"></script>
     <script defer src="js/modules/hero-ink.js?v=2.1.4"></script>
     <script defer src="js/modules/hero-showcase.js?v=2.1.4"></script>
-    <script defer src="js/modules/portfolio.js?v=2.1.4"></script>
-    <script defer src="js/modules/exploded-bldc.js?v=2.1.5"></script>
+    <script defer src="js/modules/portfolio.js?v=2.2.0"></script>
+    <script defer src="js/modules/exploded-bldc.js?v=2.2.0"></script>
     <script defer src="js/main.js?v=2.1.4"></script>
 </body>
 

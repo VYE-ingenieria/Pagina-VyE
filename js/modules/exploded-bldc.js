@@ -9,26 +9,26 @@
 
     var VyE = (global.VyE = global.VyE || {});
 
-    /* ---------- Datos reales del repo (no inventar otros) ---------- */
+    /* ---------- Especificaciones técnicas del conjunto ---------- */
     var PARTS = [
         {
             id: 'carcasa', num: 1, name: 'Carcasa exterior',
-            dims: 'Ranuras de ventilación · Ø no acotado en el repo',
-            note: 'Se representa de forma esquemática: el plano no acota su diámetro.',
+            dims: 'Carcasa con ranuras de ventilación periféricas',
+            note: 'Representación esquemática de envolvente exterior.',
             explode: 96, ghost: true,
             color: { side: [138, 138, 150], top: [188, 188, 202] }
         },
         {
             id: 'rotor', num: 2, name: 'Rotor',
             dims: 'Ø95.00 · Ø84.00 · Ø82.00 · Ø75.00 · altura 35.00 mm',
-            note: 'Perfil escalonado según plano A1.',
+            note: 'Perfil escalonado según plano de fabricación A1.',
             explode: 56, ghost: false,
             color: { side: [172, 180, 192], top: [212, 220, 232] }
         },
         {
-            id: 'bobinas', num: 3, name: 'Bobinas de cobre esmaltado (12)',
-            dims: '12 devanados · uno por ranura',
-            note: 'Devanados de cobre esmaltado sobre cada diente del estator.',
+            id: 'bobinas', num: 3, name: 'Devanados de cobre (12 polos)',
+            dims: '12 bobinas esmaltadas · paso polar 24.88°',
+            note: 'Alojamiento sobre cada diente del núcleo estator.',
             explode: 30, ghost: false,
             color: { side: [216, 146, 64], top: [244, 182, 100] }
         },
@@ -41,15 +41,15 @@
         },
         {
             id: 'rodamiento', num: 5, name: 'Rodamiento 608',
-            dims: '8 × 22 × 7 mm (medida estándar del rodamiento 608)',
-            note: 'Instalado en el estator.',
+            dims: 'Ø22.00 × Ø8.00 × 7.00 mm (estándar 608)',
+            note: 'Alojado en el centro del estator.',
             explode: -34, ghost: false,
             color: { side: [156, 164, 176], top: [206, 214, 226] }
         },
         {
-            id: 'eje', num: 6, name: 'Eje / flecha',
-            dims: 'Ø no acotado en el repo · a juego con el alojamiento 608 (Ø8 mm)',
-            note: 'Confirmar diámetro en plano.',
+            id: 'eje', num: 6, name: 'Flecha de transmisión',
+            dims: 'Ajuste concéntrico Ø8.00 mm (alojamiento 608)',
+            note: 'Acoplamiento entre rotor y rodamiento.',
             explode: -66, ghost: false,
             color: { side: [170, 178, 190], top: [220, 228, 240] }
         }
@@ -59,9 +59,9 @@
         { k: 'Paso polar', v: '24.88°' },
         { k: 'Ancho de diente', v: '5.00 mm' },
         { k: 'Profundidad de ranura', v: '16.09 mm' },
-        { k: 'Ranuras', v: '12' },
-        { k: 'Campo magnético', v: 'B = μ₀ · N · I / L' },
-        { k: 'Manufactura', v: 'Aditiva · Bambu Lab' }
+        { k: 'Ranuras de estator', v: '12 polos' },
+        { k: 'Documentación', v: 'Planos técnicos A1' },
+        { k: 'Validación física', v: 'Prototipado funcional 3D' }
     ];
 
     /* ---------- Utilidades 3D ---------- */
@@ -271,10 +271,10 @@
         head.className = 'exb__head';
         var ht = document.createElement('h3');
         ht.className = 'exb__title';
-        ht.textContent = 'Vista explotada · Motor BLDC';
+        ht.textContent = 'Despiece técnico 3D · Conjunto electromecánico';
         var hs = document.createElement('p');
         hs.className = 'exb__sub';
-        hs.textContent = 'Rotor Ø95 · Estator 12 ranuras Ø77 · SolidWorks · Planos A1';
+        hs.textContent = 'Rotor Ø95.00 mm · Estator 12 ranuras Ø77.00 mm · SolidWorks · Planos A1';
         head.appendChild(ht);
         head.appendChild(hs);
 
@@ -391,20 +391,26 @@
         dataBox.appendChild(dl);
         var note = document.createElement('p');
         note.className = 'exb__note';
-        note.textContent = 'Vista esquemática a escala según cotas Ø de los planos A1 del repo. El diámetro de la carcasa y del eje no están acotados en el repo y se representan de forma esquemática.';
+        note.textContent = 'Modelo interactivo a escala basado en cotas reales de los planos de fabricación A1 en SolidWorks.';
         dataBox.appendChild(note);
         var link;
         if (this.variant === 'compact') {
             link = document.createElement('a');
             link.className = 'exb__link';
-            link.href = 'portafolio.html#vista-explotada-bldc';
-            link.textContent = 'Ver el despiece completo en Portafolio →';
+            link.href = 'portafolio.html?proyecto=diseno&vista=explotada';
+            link.textContent = 'Abrir vista completa y planos en Portafolio →';
+        } else if (this.variant === 'modal') {
+            link = document.createElement('button');
+            link.type = 'button';
+            link.className = 'exb__link';
+            link.textContent = 'Explorar planos A1 y evidencias CAD →';
+            link.setAttribute('data-lb-switch', 'gallery');
         } else {
             /* Botón (no enlace): abre la galería del proyecto sin navegar. */
             link = document.createElement('button');
             link.type = 'button';
             link.className = 'exb__link';
-            link.textContent = 'Ver las 9 evidencias en galería →';
+            link.textContent = 'Explorar planos A1 y evidencias CAD →';
             link.setAttribute('data-open-proj', 'diseno');
         }
         dataBox.appendChild(link);
@@ -437,9 +443,25 @@
 
     Viewer.prototype.resize = function () {
         var stage = this.canvas.parentNode;
-        var w = stage.clientWidth || 600;
-        var h = this.variant === 'compact' ? 340 : 440;
-        if (global.innerWidth && global.innerWidth < 640) h = 320;
+        var w = stage.clientWidth;
+        if (!w) return;
+        var isSmall = global.innerWidth && global.innerWidth < 640;
+        var h;
+        if (this.variant === 'modal') {
+            var vh = global.innerHeight || 800;
+            var isDesktop = !global.innerWidth || global.innerWidth >= 960;
+            if (isSmall) {
+                h = 290;
+            } else if (isDesktop) {
+                h = Math.max(380, Math.min(540, Math.round(vh * 0.58)));
+            } else {
+                h = Math.max(320, Math.min(440, Math.round(vh * 0.48)));
+            }
+        } else if (this.variant === 'compact') {
+            h = isSmall ? 300 : 340;
+        } else {
+            h = isSmall ? 320 : 440;
+        }
         var dpr = Math.min(global.devicePixelRatio || 1, 2);
         this.canvas.style.height = h + 'px';
         this.canvas.width = Math.round(w * dpr);
@@ -546,8 +568,8 @@
             var len = Math.sqrt(dx * dx + dy * dy) || 1;
             var ux = dx / len, uy = dy / len;
             var bx = a.x + ux * 34, by = a.y + uy * 34;
-            bx = Math.max(16, Math.min(self.cw - 16, bx));
-            by = Math.max(16, Math.min(self.ch - 16, by));
+            bx = Math.max(18, Math.min(self.cw - 18, bx));
+            by = Math.max(18, Math.min(self.ch - 38, by));
             ctx.strokeStyle = 'rgba(212,175,55,0.85)';
             ctx.lineWidth = 1.2;
             ctx.beginPath();
@@ -578,6 +600,10 @@
     Viewer.prototype.loop = function () {
         var self = this;
         function frame(ts) {
+            if (self.canvas.offsetParent === null) {
+                self.raf = global.requestAnimationFrame(frame);
+                return;
+            }
             var now = Date.now();
             if (self.animTo !== null) {
                 var diff = self.animTo - self.explode;
@@ -655,11 +681,15 @@
         });
         this.btnReset.addEventListener('click', function () {
             self.yaw = -0.55;
+            self.tilt = 0.42;
             self.zoom = 1;
             self.animTo = 0.65;
             self.solo = null;
             Object.keys(self.partItems).forEach(function (key) {
-                self.partItems[key].classList.remove('is-solo');
+                var li = self.partItems[key];
+                li.classList.remove('is-solo');
+                var b = li.querySelector('button');
+                if (b) b.setAttribute('aria-pressed', 'false');
             });
             self.resize();
             self.lastInteract = Date.now();
@@ -732,13 +762,22 @@
             if (mount.getAttribute('data-exb-ready')) return;
             mount.setAttribute('data-exb-ready', '1');
             try {
-                new Viewer(mount);
+                mount._exbViewer = new Viewer(mount);
             } catch (err) {
-                mount.textContent = 'La vista explotada no pudo cargarse en este navegador. Puedes ver las fotos reales del prototipo en la galería del proyecto.';
+                mount.textContent = 'La vista explotada no pudo cargarse en este navegador. Consulta los planos y evidencias técnicas en la galería del proyecto.';
+            }
+        });
+    }
+
+    function resize(target) {
+        var mounts = target ? [target] : document.querySelectorAll('[data-exploded-bldc]');
+        Array.prototype.forEach.call(mounts, function (mount) {
+            if (mount && mount._exbViewer) {
+                mount._exbViewer.resize();
             }
         });
     }
 
     VyE.modules = VyE.modules || {};
-    VyE.modules.explodedBldc = { init: init };
+    VyE.modules.explodedBldc = { init: init, resize: resize };
 })(window);

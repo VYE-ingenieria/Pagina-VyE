@@ -457,6 +457,8 @@
     font-size: 0.78rem;
     color: var(--gold-classic);
     font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0;
 }
 
 @media (max-width: 1024px) {

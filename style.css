@@ -4,12 +4,12 @@
    ================================================================ */
 
 @import url('./vye-globals.css?v=2.1.4');
-@import url('./css/components/lightbox.css?v=2.1.4');
+@import url('./css/components/lightbox.css?v=2.2.0');
 @import url('./css/sections/hero.css?v=2.1.4');
 @import url('./css/sections/reto.css?v=2.1.4');
 @import url('./css/sections/servicios.css?v=2.1.4');
-@import url('./css/sections/portafolio.css?v=2.1.4');
-@import url('./css/sections/exploded-bldc.css?v=2.1.5');
+@import url('./css/sections/portafolio.css?v=2.2.0');
+@import url('./css/sections/exploded-bldc.css?v=2.2.0');
 @import url('./css/sections/proceso.css?v=2.1.4');
 @import url('./css/sections/nosotros-home.css?v=2.1.4');
 @import url('./css/sections/contacto.css?v=2.1.4');

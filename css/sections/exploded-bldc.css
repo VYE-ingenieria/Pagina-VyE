@@ -333,15 +333,126 @@
     padding: 4px 8px;
 }
 
-/* Botón "Ver vista explotada" dentro del lightbox del portafolio. */
-.lb-exploded {
+/* Visor de vista explotada integrado dentro del modal de Diseño. */
+.lb-exploded-panel {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
     display: flex;
+    align-items: flex-start;
     justify-content: center;
-    padding: 0 1rem 1.1rem;
+    padding: 0.9rem 0 0.2rem;
 }
 
-.lb-exploded[hidden] {
-    display: none;
+.lb-exploded-panel[hidden] {
+    display: none !important;
+}
+
+.exb--modal {
+    width: 100%;
+    max-width: 1220px;
+    margin: auto 0;
+    padding: 1.2rem 1.35rem;
+    background: #0D0D0D;
+    overflow: visible;
+}
+
+.exb--modal .exb__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.2rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border-subtle);
+    margin-bottom: 0.9rem;
+}
+
+.exb--modal .exb__title {
+    font-size: 1.02rem;
+    margin: 0;
+}
+
+.exb--modal .exb__part-btn {
+    padding: 0.48rem 0.65rem;
+}
+
+.exb--modal .exb__slider-wrap {
+    flex: 1 1 200px;
+    min-width: 195px;
+    gap: 0.5rem;
+}
+
+.exb--modal .exb__slider {
+    min-width: 64px;
+}
+
+.exb--modal .exb__controls {
+    gap: 0.45rem;
+}
+
+.exb--modal .exb__btn {
+    padding: 0.44rem 0.68rem;
+    font-size: 0.78rem;
+}
+
+.exb--modal .exb__btn--zoom {
+    padding: 0.44rem 0.55rem;
+}
+
+.exb--modal .exb__parts {
+    gap: 0.35rem;
+}
+
+.exb--modal .exb__data {
+    padding: 0.85rem 1rem;
+}
+
+.exb--modal .exb__data-list {
+    margin-bottom: 0.65rem;
+    font-size: 0.81rem;
+}
+
+@media (min-width: 960px) {
+    .exb--modal {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.95fr);
+        grid-template-rows: auto auto auto;
+        column-gap: 1.35rem;
+        row-gap: 0.85rem;
+        align-items: start;
+    }
+
+    .exb--modal .exb__head {
+        grid-column: 1 / -1;
+        margin-bottom: 0;
+    }
+
+    .exb--modal .exb__stage {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .exb--modal .exb__controls {
+        grid-column: 1;
+        grid-row: 3;
+        margin-top: 0;
+    }
+
+    .exb--modal .exb__body {
+        grid-column: 2;
+        grid-row: 2 / span 2;
+        margin-top: 0;
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+
+    .exb--modal .exb__parts-title,
+    .exb--modal .exb__parts,
+    .exb--modal .exb__data {
+        grid-column: 1;
+        grid-row: auto;
+    }
 }
 
 @media (max-width: 640px) {
@@ -351,6 +462,14 @@
 
     .exb__canvas {
         height: 320px;
+    }
+
+    .exb--modal {
+        padding: 0.9rem;
+    }
+
+    .exb--modal .exb__canvas {
+        height: 280px;
     }
 
     .exb__controls {

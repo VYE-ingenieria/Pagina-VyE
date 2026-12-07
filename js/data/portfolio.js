@@ -52,53 +52,34 @@
             ]
         },
         diseno: {
-            title: 'Diseño Mecatrónico CAD & Motor BLDC',
-            cat: 'SolidWorks · Cálculo Magnético · Manufactura 3D',
+            title: 'Ingeniería CAD 3D y Desarrollo Electromecánico',
+            cat: 'SolidWorks CAD · Planos A1 · Prototipado Funcional',
+            hasExplodedView: true,
             shots: [
                 {
-                    src: 'assets/portfolio/diseno_0.jpg',
-                    t: 'Estator BLDC bobinado con alambre de cobre',
-                    d: 'Prototipo físico de estator de 12 ranuras fabricado en manufactura aditiva, con rodamiento 608 instalado y devanados de cobre esmaltado.'
-                },
-                {
-                    src: 'assets/portfolio/diseno_1.png',
-                    t: 'Ensamble 3D completo de motor Brushless',
-                    d: 'Modelado CAD tridimensional en SolidWorks del ensamble rotor-estator-flecha con ranuras de ventilación en carcasa exterior.'
+                    src: 'assets/portfolio/diseno_cover.jpg',
+                    t: 'Ensamble 3D completo en SolidWorks',
+                    d: 'Modelado paramétrico del conjunto electromecánico rotor-estator-eje con geometría de ventilación y control de interferencias.'
                 },
                 {
                     src: 'assets/portfolio/diseno_2.png',
-                    t: 'Plano técnico A1 — Rotor BLDC',
+                    t: 'Plano técnico A1 — Rotor',
                     d: 'Plano de fabricación acotado en milímetros (Ø95.00, Ø84.00, Ø82.00, Ø75.00, altura 35.00 mm) con geometría de alojamiento e isométrico 3D.'
                 },
                 {
                     src: 'assets/portfolio/diseno_3.png',
                     t: 'Plano técnico A1 — Estator de 12 ranuras',
-                    d: 'Plano acotado en milímetros (Ø77.00, Ø67.00, Ø35.00, Ø22.00, ranura 16.09 mm, espesor 24.00 mm) con vistas ortogonales y tolerancias.'
-                },
-                {
-                    src: 'assets/portfolio/diseno_4.jpg',
-                    t: 'Croquis paramétrico y matriz circular en SolidWorks',
-                    d: 'Construcción paramétrica del núcleo con matriz circular, restricciones geométricas y control dimensional de diámetros.'
+                    d: 'Plano de ingeniería acotado en milímetros (Ø77.00, Ø67.00, Ø35.00, Ø22.00, ranura 16.09 mm, espesor 24.00 mm) con vistas ortogonales y tolerancias.'
                 },
                 {
                     src: 'assets/portfolio/diseno_5.jpg',
-                    t: 'Detalle geométrico de ranuras y paso angular',
-                    d: 'Dimensionamiento fino del paso polar (24.88°), ancho de diente (5.00 mm) y profundidad de ranura (16.09 mm) para alojamiento de bobinas.'
-                },
-                {
-                    src: 'assets/portfolio/diseno_6.jpg',
-                    t: 'Cálculo de campo y flujo magnético',
-                    d: 'Análisis de densidad de flujo magnético (B = μ₀ · N · I / L) aplicado directamente sobre la sección transversal del estator.'
+                    t: 'Dimensionamiento paramétrico de ranuras',
+                    d: 'Control geométrico del paso polar (24.88°), ancho de diente (5.00 mm) y profundidad de ranura (16.09 mm) directamente en croquis CAD.'
                 },
                 {
                     src: 'assets/portfolio/diseno_7.jpg',
-                    t: 'Manufactura aditiva en impresora 3D Bambu Lab',
-                    d: 'Impresión de prototipos funcionales de rotor y estator para validación física de tolerancias mecánicas y ensamble.'
-                },
-                {
-                    src: 'assets/portfolio/diseno_8.jpg',
-                    t: 'Prototipo físico de estator previo al bobinado',
-                    d: 'Núcleo impreso de 12 polos con rodamiento central ajustado y cavidades listas para el proceso de devanado en cobre.'
+                    t: 'Validación física por manufactura aditiva',
+                    d: 'Fabricación de prototipos funcionales de rotor y estator para verificación de tolerancias mecánicas y ajuste de ensamble.'
                 }
             ]
         },
@@ -286,6 +267,7 @@
             clean[key] = {
                 title: typeof entry.title === 'string' ? entry.title.slice(0, 120) : key,
                 cat: typeof entry.cat === 'string' ? entry.cat.slice(0, 120) : '',
+                hasExplodedView: Boolean(entry.hasExplodedView === true || key === 'diseno'),
                 shots: validShots
             };
         });

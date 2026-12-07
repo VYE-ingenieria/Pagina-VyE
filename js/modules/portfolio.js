@@ -91,8 +91,10 @@
         let lbProj = null;
         let lbKey = null;
         let lbIdx = 0;
+        let lbActiveTab = 'gallery';
         let lastFocus = null;
         let featCur = 1;
+        let deepLinkHandled = false;
 
         const featImg = document.getElementById('featImg');
         const featTitle = document.getElementById('featTitle');
@@ -106,8 +108,13 @@
         const lbCapT = document.getElementById('lbCapT');
         const lbCapD = document.getElementById('lbCapD');
         const lbCount = document.getElementById('lbCount');
-        const lbExplodedWrap = document.getElementById('lbExplodedWrap');
-        const lbExploded = document.getElementById('lbExploded');
+        const lbTabs = document.getElementById('lbTabs');
+        const lbTabExploded = document.getElementById('lbTabExploded');
+        const lbTabGallery = document.getElementById('lbTabGallery');
+        const lbTabGalleryCount = document.getElementById('lbTabGalleryCount');
+        const lbStage = document.getElementById('lbStage');
+        const lbExplodedPanel = document.getElementById('lbExplodedPanel');
+        const lbExplodedViewer = document.getElementById('lbExplodedViewer');
         const lbClose = document.getElementById('lbClose');
         const lbPrev = document.getElementById('lbPrev');
         const lbNext = document.getElementById('lbNext');
@@ -207,7 +214,49 @@
             renderBlur();
         }
 
-        function openLb(key, idx) {
+        function hasExplodedView(key, proj) {
+            return Boolean((proj && proj.hasExplodedView) || key === 'diseno');
+        }
+
+        function setLbTab(tab) {
+            const canExplode = Boolean(hasExplodedView(lbKey, lbProj) && lbExplodedPanel);
+            const nextTab = (tab === 'exploded' && canExplode) ? 'exploded' : 'gallery';
+            const isExploded = nextTab === 'exploded';
+            lbActiveTab = nextTab;
+
+            if (lbTabs) lbTabs.hidden = !canExplode;
+            if (lbTabExploded) {
+                lbTabExploded.classList.toggle('is-active', isExploded);
+                lbTabExploded.setAttribute('aria-selected', isExploded ? 'true' : 'false');
+            }
+            if (lbTabGallery) {
+                lbTabGallery.classList.toggle('is-active', !isExploded);
+                lbTabGallery.setAttribute('aria-selected', !isExploded ? 'true' : 'false');
+            }
+            if (lb) lb.classList.toggle('lb--exploded', isExploded);
+            if (lbStage) lbStage.hidden = isExploded;
+            if (lbCount) lbCount.hidden = isExploded;
+            if (lbExplodedPanel) lbExplodedPanel.hidden = !isExploded;
+
+            if (isExploded) {
+                clearLbVideo();
+                if (lbBlurLayer) lbBlurLayer.textContent = '';
+                if (VyE.modules && VyE.modules.explodedBldc) {
+                    if (typeof VyE.modules.explodedBldc.init === 'function') {
+                        VyE.modules.explodedBldc.init();
+                    }
+                    if (typeof VyE.modules.explodedBldc.resize === 'function') {
+                        global.requestAnimationFrame(function () {
+                            VyE.modules.explodedBldc.resize(lbExplodedViewer);
+                        });
+                    }
+                }
+            } else {
+                renderLb();
+            }
+        }
+
+        function openLb(key, idx, options) {
             if (!projects[key]) return;
             lbProj = projects[key];
             lbKey = key;
@@ -216,21 +265,32 @@
 
             if (lbTitle) lbTitle.textContent = lbProj.title;
             if (lbCat) lbCat.textContent = lbProj.cat;
-            if (lbExplodedWrap) lbExplodedWrap.hidden = (key !== 'diseno');
-            renderLb();
+            if (lbTabGalleryCount && lbProj.shots) {
+                lbTabGalleryCount.textContent = String(lbProj.shots.length);
+            }
 
             if (lb) {
                 lb.classList.add('open');
                 document.body.style.overflow = 'hidden';
             }
+
+            const wantExploded = hasExplodedView(key, lbProj) &&
+                (!options || options.tab !== 'gallery') &&
+                !(typeof idx === 'number' && idx > 0);
+            setLbTab(wantExploded ? 'exploded' : 'gallery');
+
             if (lbClose) lbClose.focus();
         }
 
         function closeLb() {
             clearLbVideo();
             if (lbBlurLayer) lbBlurLayer.textContent = '';
+            lbActiveTab = 'gallery';
+            if (lbExplodedPanel) lbExplodedPanel.hidden = true;
+            if (lbStage) lbStage.hidden = false;
+            if (lbCount) lbCount.hidden = false;
             if (lb) {
-                lb.classList.remove('open');
+                lb.classList.remove('open', 'lb--exploded');
                 document.body.style.overflow = '';
             }
             if (lastFocus && typeof lastFocus.focus === 'function') {
@@ -246,6 +306,12 @@
 
         function setupFeatured(data) {
             projects = data;
+            if (lb && lb.classList.contains('open') && lbKey && projects[lbKey]) {
+                lbProj = projects[lbKey];
+                if (lbTabGalleryCount && lbProj.shots) {
+                    lbTabGalleryCount.textContent = String(lbProj.shots.length);
+                }
+            }
             if (!thumbsBox || !projects.nissan || !projects.nissan.shots) return;
 
             const nissanShots = projects.nissan.shots;
@@ -319,27 +385,36 @@
             });
         });
 
-        document.querySelectorAll('[data-open-proj]').forEach(function (btn) {
-            btn.addEventListener('click', function () {
-                openLb(btn.getAttribute('data-open-proj'), 0);
-            });
+        document.addEventListener('click', function (e) {
+            const openBtn = e.target && e.target.closest ? e.target.closest('[data-open-proj]') : null;
+            if (openBtn) {
+                openLb(openBtn.getAttribute('data-open-proj'), 0, {
+                    tab: openBtn.getAttribute('data-open-tab') || undefined
+                });
+                return;
+            }
+            const tabBtn = e.target && e.target.closest ? e.target.closest('[data-lb-tab]') : null;
+            if (tabBtn && lb && lb.classList.contains('open')) {
+                setLbTab(tabBtn.getAttribute('data-lb-tab'));
+                return;
+            }
+            const switchBtn = e.target && e.target.closest ? e.target.closest('[data-lb-switch]') : null;
+            if (switchBtn && lb && lb.classList.contains('open')) {
+                setLbTab(switchBtn.getAttribute('data-lb-switch'));
+            }
         });
 
         if (lbClose) lbClose.addEventListener('click', closeLb);
         if (global.addEventListener) {
             global.addEventListener('resize', function () {
-                if (lb && lb.classList.contains('open')) renderBlur();
+                if (!lb || !lb.classList.contains('open')) return;
+                if (lbActiveTab === 'gallery') {
+                    renderBlur();
+                } else if (VyE.modules && VyE.modules.explodedBldc && VyE.modules.explodedBldc.resize) {
+                    VyE.modules.explodedBldc.resize(lbExplodedViewer);
+                }
             });
         }
-        if (lbExploded) lbExploded.addEventListener('click', function () {
-            closeLb();
-            var target = document.getElementById('vista-explotada-bldc');
-            if (target) {
-                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            } else {
-                global.location.href = 'portafolio.html#vista-explotada-bldc';
-            }
-        });
         if (lbPrev) lbPrev.addEventListener('click', function () { step(-1); });
         if (lbNext) lbNext.addEventListener('click', function () { step(1); });
 
@@ -351,7 +426,11 @@
 
         document.addEventListener('keydown', function (e) {
             if (!lb || !lb.classList.contains('open')) return;
-            if (e.key === 'Escape') closeLb();
+            if (e.key === 'Escape') {
+                closeLb();
+                return;
+            }
+            if (lbActiveTab !== 'gallery') return;
             if (e.key === 'ArrowLeft') step(-1);
             if (e.key === 'ArrowRight') step(1);
         });
@@ -361,6 +440,10 @@
             lb.addEventListener(
                 'touchstart',
                 function (e) {
+                    if (lbActiveTab !== 'gallery') {
+                        touchStartX = null;
+                        return;
+                    }
                     touchStartX = e.touches[0].clientX;
                 },
                 { passive: true }
@@ -369,7 +452,10 @@
             lb.addEventListener(
                 'touchend',
                 function (e) {
-                    if (touchStartX === null) return;
+                    if (lbActiveTab !== 'gallery' || touchStartX === null) {
+                        touchStartX = null;
+                        return;
+                    }
                     const dx = e.changedTouches[0].clientX - touchStartX;
                     if (Math.abs(dx) > 48) step(dx < 0 ? 1 : -1);
                     touchStartX = null;
@@ -378,7 +464,33 @@
             );
         }
 
+        function handleDeepLink() {
+            if (deepLinkHandled || !lb || !global.location) return;
+            deepLinkHandled = true;
+            let projKey = null;
+            let tab = null;
+
+            if (global.URLSearchParams && global.location.search) {
+                const params = new global.URLSearchParams(global.location.search);
+                projKey = params.get('proyecto') || params.get('proj');
+                const vista = params.get('vista') || params.get('tab');
+                if (vista === 'galeria' || vista === 'gallery') tab = 'gallery';
+                if (vista === 'explotada' || vista === 'exploded') tab = 'exploded';
+            }
+
+            const hash = global.location.hash || '';
+            if (!projKey && (hash === '#vista-explotada-bldc' || hash === '#diseno-vista-explotada')) {
+                projKey = 'diseno';
+                tab = 'exploded';
+            }
+
+            if (projKey && projects[projKey]) {
+                openLb(projKey, 0, tab ? { tab: tab } : undefined);
+            }
+        }
+
         setupFeatured(projects);
+        handleDeepLink();
         VyE.data.loadPortfolioData().then(setupFeatured);
     }
 
