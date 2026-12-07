@@ -1,7 +1,7 @@
 {
   "automatizacion": {
     "title": "Automatización Industrial, PLC y HMI",
-    "cat": "Mecatrónica IPN · Control y Tableros",
+    "cat": "Automatización Industrial · Control y Tableros",
     "shots": [
       {
         "src": "assets/portfolio/auto_0.jpg",
@@ -100,7 +100,7 @@
       {
         "src": "assets/portfolio/nissan_1.png",
         "t": "Dashboard de ventas y SLA",
-        "d": "Regla de los 5 días: 8.8% en meta, promedio de 3.2 días. Total facturado $73.78M con 99 unidades, según el tablero del sistema."
+        "d": "Regla de los 5 días, con promedio de 3.2 días y 99 unidades, según el tablero del sistema."
       },
       {
         "src": "assets/portfolio/nissan_2.png",

@@ -24,6 +24,7 @@
             if (VyE.modules.heroInk) VyE.modules.heroInk.init();
             if (VyE.modules.heroShowcase) VyE.modules.heroShowcase.init();
             if (VyE.modules.portfolio) VyE.modules.portfolio.init();
+            if (VyE.modules.explodedBldc) VyE.modules.explodedBldc.init();
             if (VyE.modules.process) VyE.modules.process.init();
             if (VyE.modules.carril) VyE.modules.carril.init();
             if (VyE.modules.contact) VyE.modules.contact.init();

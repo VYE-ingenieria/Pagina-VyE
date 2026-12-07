@@ -193,7 +193,6 @@
                 </p>
                 <div class="saas-note-bar__links">
                     <a href="pos.html" class="saas-note-bar__link">Punto de Venta (POS SaaS) →</a>
-                    <a href="indexSGE.html" class="saas-note-bar__link">EduCore (SGE) →</a>
                 </div>
             </div>
         </div>
@@ -211,6 +210,27 @@
             </div>
 
             <div class="proj-grid" data-reveal>
+<article class="proj-card" data-proj="nissan" tabindex="0" role="button" aria-label="Ver 7 pantallas del ERP Nissan Universidad">
+                    <div class="proj-card__main">
+                        <div class="proj-card__cover">
+                            <img src="assets/portfolio/nissan_1.png" alt="Dashboard de ventas y SLA del ERP Nissan Universidad" loading="lazy">
+                            <img class="proj-card__brand" src="assets/Logo-Nissan-sin-fondo.svg" alt="Nissan" loading="lazy">
+                        </div>
+                        <div class="proj-card__body">
+                            <span class="proj-card__pill">ERP · Concesionaria</span>
+                            <h3 class="proj-card__title">Nissan Universidad ERP</h3>
+                            <p class="proj-card__desc">Trazabilidad vehicular de 5 etapas, inspección fotográfica de daños y control de SLA en tiempo real.</p>
+                        </div>
+                    </div>
+                    <div class="proj-card__footer">
+                        <div class="proj-card__author">
+                            <img class="proj-card__avatar" src="assets/Isotipo Vye.png" alt="VyE">
+                            <span class="proj-card__author-name">Software Empresarial</span>
+                        </div>
+                        <span class="proj-card__date">Ver 7 pantallas ↗</span>
+                    </div>
+                </article>
+
                 <article class="proj-card" data-proj="automatizacion" tabindex="0" role="button" aria-label="Ver 6 evidencias de Automatización Industrial, PLC y HMI">
                     <div class="proj-card__main">
                         <div class="proj-card__cover proj-card__cover--center">
@@ -225,7 +245,7 @@
                     <div class="proj-card__footer">
                         <div class="proj-card__author">
                             <img class="proj-card__avatar" src="assets/Isotipo Vye.png" alt="VyE">
-                            <span class="proj-card__author-name">Mecatrónica IPN</span>
+                            <span class="proj-card__author-name">Automatización Industrial</span>
                         </div>
                         <span class="proj-card__date">Ver 6 evidencias ↗</span>
                     </div>
@@ -248,26 +268,6 @@
                             <span class="proj-card__author-name">Diseño e Ingeniería</span>
                         </div>
                         <span class="proj-card__date">Ver 9 evidencias ↗</span>
-                    </div>
-                </article>
-
-                <article class="proj-card" data-proj="nissan" tabindex="0" role="button" aria-label="Ver 7 pantallas del ERP Nissan Universidad">
-                    <div class="proj-card__main">
-                        <div class="proj-card__cover">
-                            <img src="assets/portfolio/nissan_1.png" alt="Dashboard de ventas y SLA del ERP Nissan Universidad" loading="lazy">
-                        </div>
-                        <div class="proj-card__body">
-                            <span class="proj-card__pill">ERP · Concesionaria</span>
-                            <h3 class="proj-card__title">Nissan Universidad ERP</h3>
-                            <p class="proj-card__desc">Trazabilidad vehicular de 5 etapas, inspección fotográfica de daños y control de SLA en tiempo real.</p>
-                        </div>
-                    </div>
-                    <div class="proj-card__footer">
-                        <div class="proj-card__author">
-                            <img class="proj-card__avatar" src="assets/Isotipo Vye.png" alt="VyE">
-                            <span class="proj-card__author-name">Software Empresarial</span>
-                        </div>
-                        <span class="proj-card__date">Ver 7 pantallas ↗</span>
                     </div>
                 </article>
             </div>
@@ -356,6 +356,7 @@
             <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Pantalla anterior">‹</button>
             <figure class="lb-figure">
                 <img id="lbImg" src="assets/portfolio/auto_0.jpg" alt="Evidencia de proyecto VyE" />
+                <div class="lb-blur-layer" id="lbBlurLayer" aria-hidden="true"></div>
                 <div class="lb-media-frame" id="lbVideoWrap" hidden></div>
                 <figcaption class="lb-caption">
                     <b id="lbCapT"></b>
@@ -365,6 +366,9 @@
             <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Siguiente pantalla">›</button>
         </div>
         <div class="lb-count" id="lbCount"></div>
+        <div class="lb-exploded" id="lbExplodedWrap" hidden>
+            <button type="button" class="btn btn--primary" id="lbExploded">Ver vista explotada del motor BLDC →</button>
+        </div>
     </div>
 
     <!-- WhatsApp floating button (modular) -->
@@ -384,6 +388,7 @@
     <script defer src="js/modules/hero-ink.js?v=2.1.4"></script>
     <script defer src="js/modules/hero-showcase.js?v=2.1.4"></script>
     <script defer src="js/modules/portfolio.js?v=2.1.4"></script>
+    <script defer src="js/modules/exploded-bldc.js?v=2.1.5"></script>
     <script defer src="js/main.js?v=2.1.4"></script>
 </body>
 

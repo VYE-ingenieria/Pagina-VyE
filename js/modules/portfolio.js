@@ -89,6 +89,7 @@
 
         let projects = VyE.data.PORTFOLIO_FALLBACK;
         let lbProj = null;
+        let lbKey = null;
         let lbIdx = 0;
         let lastFocus = null;
         let featCur = 1;
@@ -105,6 +106,8 @@
         const lbCapT = document.getElementById('lbCapT');
         const lbCapD = document.getElementById('lbCapD');
         const lbCount = document.getElementById('lbCount');
+        const lbExplodedWrap = document.getElementById('lbExplodedWrap');
+        const lbExploded = document.getElementById('lbExploded');
         const lbClose = document.getElementById('lbClose');
         const lbPrev = document.getElementById('lbPrev');
         const lbNext = document.getElementById('lbNext');
@@ -113,6 +116,70 @@
             if (!lbVideoWrap) return;
             lbVideoWrap.textContent = '';
             lbVideoWrap.hidden = true;
+        }
+
+        /* Zonas de facturación a tapar en las capturas de Nissan
+           (porcentajes sobre la imagen 1366×649). Fallback visual:
+           el blur irreversible en el PNG está pendiente porque el
+           conector GitHub no permite subir archivos binarios. */
+        var BLUR_ZONES = {
+            'nissan_1.png': [
+                [72.1, 24.3, 8.1, 8.3],
+                [85.9, 48.4, 5.0, 24.3],
+                [82.0, 94.0, 12.4, 5.5],
+                [25.8, 8.0, 14.8, 6.5]
+            ],
+            'nissan_3.png': [
+                [58.4, 60.7, 6.3, 4.0],
+                [84.8, 60.4, 7.6, 4.0]
+            ]
+        };
+        var lbBlurLayer = document.getElementById('lbBlurLayer');
+
+        function renderBlur() {
+            if (!lbBlurLayer || !lbImg) return;
+            lbBlurLayer.textContent = '';
+            if (!lbProj || !lbProj.shots || !lbProj.shots[lbIdx]) return;
+            var src = lbProj.shots[lbIdx].src || '';
+            var key = null;
+            if (src.indexOf('nissan_1.png') !== -1) key = 'nissan_1.png';
+            if (src.indexOf('nissan_3.png') !== -1) key = 'nissan_3.png';
+            if (!key) return;
+
+            function place() {
+                if (!lbProj || !lbProj.shots || !lbProj.shots[lbIdx]) return;
+                var cur = lbProj.shots[lbIdx].src || '';
+                var curKey = null;
+                if (cur.indexOf('nissan_1.png') !== -1) curKey = 'nissan_1.png';
+                if (cur.indexOf('nissan_3.png') !== -1) curKey = 'nissan_3.png';
+                if (!curKey) return;
+                var iw = lbImg.naturalWidth || 1366;
+                var ih = lbImg.naturalHeight || 649;
+                var elW = lbImg.clientWidth;
+                var elH = lbImg.clientHeight;
+                if (!elW || !elH) return;
+                var scale = Math.min(elW / iw, elH / ih);
+                var dw = iw * scale;
+                var dh = ih * scale;
+                var ox = lbImg.offsetLeft + (elW - dw) / 2;
+                var oy = lbImg.offsetTop + (elH - dh) / 2;
+                lbBlurLayer.textContent = '';
+                BLUR_ZONES[curKey].forEach(function (z) {
+                    var chip = document.createElement('div');
+                    chip.className = 'lb-blur-chip';
+                    chip.style.left = (ox + dw * z[0] / 100) + 'px';
+                    chip.style.top = (oy + dh * z[1] / 100) + 'px';
+                    chip.style.width = (dw * z[2] / 100) + 'px';
+                    chip.style.height = (dh * z[3] / 100) + 'px';
+                    lbBlurLayer.appendChild(chip);
+                });
+            }
+
+            if (lbImg.complete && lbImg.naturalWidth) {
+                place();
+            } else {
+                lbImg.addEventListener('load', place, { once: true });
+            }
         }
 
         function renderLb() {
@@ -137,16 +204,19 @@
             if (lbCapT) lbCapT.textContent = s.t;
             if (lbCapD) lbCapD.textContent = s.d;
             if (lbCount) lbCount.textContent = (lbIdx + 1) + ' / ' + lbProj.shots.length;
+            renderBlur();
         }
 
         function openLb(key, idx) {
             if (!projects[key]) return;
             lbProj = projects[key];
+            lbKey = key;
             lbIdx = idx || 0;
             lastFocus = document.activeElement;
 
             if (lbTitle) lbTitle.textContent = lbProj.title;
             if (lbCat) lbCat.textContent = lbProj.cat;
+            if (lbExplodedWrap) lbExplodedWrap.hidden = (key !== 'diseno');
             renderLb();
 
             if (lb) {
@@ -158,6 +228,7 @@
 
         function closeLb() {
             clearLbVideo();
+            if (lbBlurLayer) lbBlurLayer.textContent = '';
             if (lb) {
                 lb.classList.remove('open');
                 document.body.style.overflow = '';
@@ -255,6 +326,20 @@
         });
 
         if (lbClose) lbClose.addEventListener('click', closeLb);
+        if (global.addEventListener) {
+            global.addEventListener('resize', function () {
+                if (lb && lb.classList.contains('open')) renderBlur();
+            });
+        }
+        if (lbExploded) lbExploded.addEventListener('click', function () {
+            closeLb();
+            var target = document.getElementById('vista-explotada-bldc');
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else {
+                global.location.href = 'portafolio.html#vista-explotada-bldc';
+            }
+        });
         if (lbPrev) lbPrev.addEventListener('click', function () { step(-1); });
         if (lbNext) lbNext.addEventListener('click', function () { step(1); });
 

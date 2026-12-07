@@ -371,7 +371,7 @@
     background: #141414;
 }
 
-.proj-card__cover img {
+.proj-card__cover > img:not(.proj-card__brand) {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -383,7 +383,7 @@
     object-position: center;
 }
 
-.proj-card:hover .proj-card__cover img {
+.proj-card:hover .proj-card__cover > img:not(.proj-card__brand) {
     transform: scale(1.03);
 }
 

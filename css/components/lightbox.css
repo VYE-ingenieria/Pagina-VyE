@@ -104,6 +104,26 @@
     align-items: center;
     justify-content: center;
     max-height: 100%;
+    position: relative;
+}
+
+/* Capa de difuminado (fallback): tapa los montos de facturación de
+   las capturas de Nissan en la galería. El blur real e irreversible
+   en el archivo PNG está pendiente (el conector GitHub no sube
+   binarios); mientras tanto los montos no se ven en el sitio. */
+.lb-blur-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.lb-blur-chip {
+    position: absolute;
+    background: rgba(8, 8, 8, 0.55);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-radius: 4px;
 }
 
 .lb-figure img {
