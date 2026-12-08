@@ -1,0 +1,152 @@
+/* ================================================================
+   VyE INGENIERÍA — SECCIÓN PRECIOS
+   Precios públicos "desde" (doc. Precios y cotizaciones VyE, sec. 8).
+   Solo precios de lista + IVA; nada de cifras internas.
+   ================================================================ */
+
+.section--precios {
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.precios-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.1rem;
+    margin-top: 2rem;
+}
+
+.precio-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    padding: 1.35rem 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.precio-card__tag {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+
+.precio-card__title {
+    font-family: var(--font-heading);
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0;
+    line-height: 1.3;
+}
+
+.precio-card__desde {
+    font-family: var(--font-heading);
+    font-size: 1.45rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--gold-light);
+    margin: 0.15rem 0 0;
+    line-height: 1.2;
+}
+
+.precio-card__desde small {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-top: 0.2rem;
+}
+
+.precio-card__mueve {
+    font-size: 0.86rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    margin: 0.35rem 0 0;
+}
+
+.precio-card__mueve span {
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.precios-note {
+    margin-top: 1.6rem;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--gray-400);
+    border-left: 2px solid var(--gold);
+    padding: 0.45rem 0 0.45rem 1rem;
+    background: rgba(212, 168, 67, 0.03);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    max-width: 860px;
+}
+
+.precios-note strong {
+    color: var(--text-primary);
+}
+
+.precios-cta {
+    margin-top: 1.6rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+}
+
+.precios-cta__alt {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+}
+
+.precios-cta__alt a {
+    color: var(--gold);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* Línea "desde" en filas de servicio (servicios.html) */
+.svc-price {
+    margin-top: 0.9rem;
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    letter-spacing: -0.01em;
+}
+
+.svc-price small {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+/* Línea "desde" en pilares de inicio (index.html) */
+.corp-pillar__price {
+    margin-top: 0.9rem;
+    font-family: var(--font-heading);
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--gold-light);
+}
+
+@media (max-width: 960px) {
+    .precios-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .precios-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .precio-card__desde {
+        font-size: 1.3rem;
+    }
+}

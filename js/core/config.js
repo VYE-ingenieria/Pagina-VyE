@@ -12,6 +12,7 @@
     const CORPORATE_LINKS = [
         { label: 'Inicio', href: 'index.html', key: 'home' },
         { label: 'Servicios', href: 'servicios.html', key: 'servicios' },
+        { label: 'Precios', href: 'index.html#precios', key: 'precios' },
         { label: 'Portafolio', href: 'portafolio.html', key: 'portafolio' },
         { label: 'Nosotros', href: 'nosotros.html', key: 'nosotros' },
         { label: 'Contacto', href: 'contacto.html', key: 'contacto' }
@@ -87,6 +88,7 @@
             quickLinks: [
                 { label: 'Inicio', href: 'index.html' },
                 { label: 'Servicios', href: 'servicios.html' },
+                { label: 'Precios', href: 'index.html#precios' },
                 { label: 'Portafolio', href: 'portafolio.html' },
                 { label: 'Nosotros', href: 'nosotros.html' },
                 { label: 'Contacto', href: 'contacto.html' },
