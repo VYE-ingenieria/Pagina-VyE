@@ -6,12 +6,12 @@
       {
         "src": "assets/portfolio/auto_0.jpg",
         "t": "Banda transportadora con clasificación neumática",
-        "d": "Sistema físico con motorreductor eléctrico, unidad neumática FRL con manómetro, electroválvulas, sensores de detección 24 VCD y tolvas clasificadoras."
+        "d": "Sistema físico con motorreductor eléctrico, unidad neumática FRL con manómetro, electroválvulas, sensores de detección 24 VDC y tolvas clasificadoras."
       },
       {
         "src": "assets/portfolio/auto_2.jpg",
         "t": "Tablero con PLC Siemens S7-1200 y SIMATIC HMI",
-        "d": "Estación de control programable equipada con PLC Siemens SIMATIC S7-1200, pantalla táctil SIMATIC HMI, entradas/salidas digitales a 24 VCD, temporizador y sensores."
+        "d": "Estación de control programable equipada con PLC Siemens SIMATIC S7-1200, pantalla táctil SIMATIC HMI, entradas/salidas digitales a 24 VDC, temporizador y sensores."
       },
       {
         "src": "assets/portfolio/auto_1.jpg",
@@ -25,8 +25,8 @@
       },
       {
         "src": "assets/portfolio/auto_4.jpg",
-        "t": "Montaje interno IP-66 de HMI Delta DOP-107BV",
-        "d": "Vista interior de la puerta con grado de protección IP-66, empaque perimetral, fijación mecánica y conectividad 24V DC, COM, USB y LAN de la HMI."
+        "t": "Montaje interno de HMI Delta DOP-107BV en gabinete IP66",
+        "d": "Vista interior del gabinete con protección IP66, empaque perimetral, fijación mecánica y conectividad 24 VDC, COM, USB y LAN de la HMI."
       },
       {
         "type": "video",
@@ -38,8 +38,8 @@
     ]
   },
   "diseno": {
-    "title": "Ingeniería CAD 3D y Desarrollo Electromecánico",
-    "cat": "SolidWorks CAD · Planos A1 · Prototipado Funcional",
+    "title": "Diseño CAD 3D y Desarrollo Electromecánico",
+    "cat": "SolidWorks CAD · Planos de fabricación · Prototipado Funcional",
     "hasExplodedView": true,
     "shots": [
       {
